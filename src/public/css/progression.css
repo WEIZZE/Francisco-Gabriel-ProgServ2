@@ -1,0 +1,220 @@
+/* Page Progression */
+
+/* En-tête : le dernier lien devient le rond du profil */
+
+.progression .header > a:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: #ff0000;
+    font-size: 14px;
+}
+
+/* Contenu */
+
+.progression-contenu {
+    padding: 70px 5% 100px;
+}
+
+/* Filtres */
+
+.progression-filtres ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 0 0 50px;
+    padding: 0;
+    list-style: none;
+}
+
+.progression-filtres a {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 3px;
+    background: #d9fc9b;
+    color: #426741;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.progression-filtres a:hover,
+.progression-filtres a:focus-visible,
+.progression-filtres a.actif {
+    background: #426741;
+    color: white;
+}
+
+/* Échelle des rangs */
+
+.progression-rangs {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #00000020;
+    list-style: none;
+}
+
+.progression-rangs li {
+    position: relative;
+    padding: 24px 0 36px;
+}
+
+.progression-rangs img {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* Ligne de progression */
+
+.progression-rangs li::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    left: 0;
+    height: 4px;
+    background: #d9fc9b;
+}
+
+.progression-rangs li:first-child::before {
+    left: 50%;
+}
+
+.progression-rangs li:last-child::before {
+    right: 50%;
+}
+
+/* Point de chaque rang */
+
+.progression-rangs li::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    background: #d9fc9b;
+    transform: translateX(-50%);
+}
+
+.progression-rangs li.atteint::before,
+.progression-rangs li.atteint::after {
+    background: #426741;
+}
+
+/* Rang actuel */
+
+.progression-actuel {
+    margin: 60px 0 80px;
+    text-align: center;
+}
+
+.progression-actuel-points {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.progression-actuel-points img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.progression-actuel-points p {
+    color: #426741;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.progression-titre {
+    margin-top: 8px;
+    color: #426741;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Classements */
+
+.progression-classement h2 {
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.progression-cartes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 4%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.progression-cartes li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    padding: 24px;
+    background: #d9fc9b;
+    color: #426741;
+}
+
+.progression-cartes h3 {
+    font-size: 22px;
+}
+
+.progression-cartes p {
+    font-size: 48px;
+    font-weight: 700;
+    text-align: center;
+    
+}
+
+.progression-cartes li.actif {
+    background: #426741;
+    color: #d9fc9b;
+}
+
+/* Petits écrans */
+
+@media (max-width: 700px) {
+    .progression-contenu {
+        padding: 50px 7% 70px;
+    }
+
+    .progression-rangs {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .progression-rangs img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .progression-actuel-points {
+        gap: 20px;
+    }
+
+    .progression-cartes {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .progression-cartes li {
+        min-height: 160px;
+    }
+
+    .progression-cartes p {
+        font-size: 36px;
+    }
+}
