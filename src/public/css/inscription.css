@@ -1,0 +1,167 @@
+/* Page Inscription */
+
+.inscription {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #426741;
+    color: white;
+}
+
+.inscription main {
+    flex: 1;
+}
+
+/* En-tête sur fond vert : le bouton passe en vert clair */
+
+.inscription .header > a:last-child {
+    background: #d9fc9b;
+    color: #426741;
+}
+
+/* Contenu central */
+
+.inscription-contenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 180px 5% 140px;
+}
+
+.inscription-contenu h1 {
+    margin-bottom: 40px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Formulaire : même rendu que la page Connexion */
+
+.inscription-contenu form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+}
+
+/* Libellés */
+
+.inscription-contenu label {
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Champs */
+
+.inscription-contenu input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: 3px;
+}
+
+.inscription-contenu input:focus {
+    border-color: #d9fc9b;
+    outline: none;
+}
+
+/* Champ photo de profil */
+
+.inscription-contenu input[type="file"] {
+    height: auto;
+    padding: 12px 16px;
+    cursor: pointer;
+}
+
+.inscription-contenu input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 3px;
+    background: #426741;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.inscription-contenu input[type="file"]::file-selector-button:hover {
+    background: #d9fc9b;
+    color: #426741;
+}
+
+/* Bouton */
+
+.inscription-contenu button {
+    height: 46px;
+    margin-top: 7px;
+    padding: 0 40px;
+    border: none;
+    border-radius: 3px;
+    background: #d9fc9b;
+    color: #426741;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.inscription-contenu button:hover,
+.inscription-contenu button:focus-visible {
+    background: white;
+}
+
+/* Photo de profil */
+
+.inscription-photo input {
+    min-height: 160px;
+    cursor: pointer;
+}
+
+.inscription-formulaire button:hover,
+.inscription-formulaire button:focus-visible {
+    background: white;
+}
+
+/* Lien vers la connexion */
+
+.connexion-lien {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.connexion-lien a {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Petits écrans */
+
+@media (max-width: 700px) {
+
+    .inscription-contenu label {
+        margin-bottom: 24px;
+    }
+
+    .inscription-contenu input {
+        margin-bottom: 40px;
+    }
+    
+    .inscription-contenu {
+        padding: 220px 7% 80px;
+    }
+
+    .inscription-contenu h1 {
+        margin-bottom: 30px;
+    }
+
+    .inscription-formulaire {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+    }
+
+    .inscription-photo input {
+        min-height: 120px;
+    }
+}
