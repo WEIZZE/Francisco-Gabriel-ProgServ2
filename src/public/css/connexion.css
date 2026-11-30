@@ -1,0 +1,119 @@
+/* Page Connexion */
+
+.connexion {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #426741;
+    color: white;
+}
+
+.connexion main {
+    flex: 1;
+}
+
+/* En-tête sur fond vert : le bouton passe en vert clair */
+
+.connexion .header > a:last-child {
+    background: #d9fc9b;
+    color: #426741;
+}
+
+/* Contenu central */
+
+.connexion-contenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 180px 5% 140px;
+}
+
+.connexion-contenu h1 {
+    margin-bottom: 40px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.connexion-lien {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.connexion-lien a {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Formulaire centré */
+
+.connexion-contenu form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+}
+
+.connexion-contenu form div,
+.connexion-contenu form p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.connexion-contenu label {
+    font-weight: 700;
+}
+
+.connexion-contenu input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: 3px;
+}
+
+.connexion-contenu input:focus {
+    border-color: #d9fc9b;
+    outline: none;
+}
+
+.connexion-contenu button {
+    height: 46px;
+    margin-top: 7px;
+    margin-bottom: 35px;
+    padding: 0 40px;
+    border: none;
+    border-radius: 3px;
+    background: #d9fc9b;
+    color: #426741;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.connexion-contenu button:hover,
+.connexion-contenu button:focus-visible {
+    background: white;
+}
+
+.inscription-lien a {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Petits écrans */
+
+@media (max-width: 700px) {
+    .connexion-contenu {
+        padding: 220px 7% 80px;
+    }
+
+    .connexion-contenu h1 {
+        margin-bottom: 30px;
+    }
+}

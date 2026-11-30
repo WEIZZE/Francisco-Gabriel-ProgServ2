@@ -59,77 +59,131 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <head>
     <meta charset="UTF-8">
-    <title>Inscription</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/inscription.css">
+    <title>FOOTIX — Inscription</title>
 </head>
 
-<body>
 
-    <h1>Inscription</h1>
+<body class="inscription">
 
-    <?php foreach ($erreurs as $erreur): ?>
-        <p><?= htmlspecialchars($erreur) ?></p>
-    <?php endforeach; ?>
-
-    <?php if ($succes): ?>
-        <p><?= htmlspecialchars($succes) ?></p>
-    <?php endif; ?>
-
-    <form method="POST">
-
-        <label for="pseudo">
-            Username
-        </label>
-        <br>
-
-        <input
-            type="text"
-            id="pseudo"
-            name="pseudo"
-            value="<?= htmlspecialchars($pseudo) ?>"
-            required>
-
-        <br><br>
-
-        <label for="mot_de_passe">
-            Mot de passe
-        </label>
-        <br>
-
-        <input
-            type="password"
-            id="mot_de_passe"
-            name="mot_de_passe"
-            required>
-
-        <br><br>
-
-        <label for="email">
-            Adresse mail
-        </label>
-        <br>
-
-        <input
-            type="email"
-            id="email"
-            name="email"
-            value="<?= htmlspecialchars($email) ?>"
-            required>
-
-        <br><br>
-
-        <button type="submit">
-            Inscription
-        </button>
-
-    </form>
-
-    <p>
-        Déjà inscrit ?
-        <a href="connexion.php">
-            Connexion
+    <!-- En-tête -->
+    <header class="header">
+        <a href="index.php" class="logo">
+            <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
-    </p>
 
+        <nav>
+            <ul>
+                <li>
+                    <a href="./pronostics.php">Pronostics</a>
+                </li>
+                <li>
+                    <a href="./classements.php">Classements</a>
+                </li>
+                <li>
+                    <a href="./reglement.php">Règlement</a>
+                </li>
+                <li>
+                    <a href="./battles.php">Battles</a>
+                </li>
+            </ul>
+        </nav>
+
+        <a href="connexion.php">Connexion</a>
+    </header>
+
+    <main>
+
+        <!-- Inscription -->
+        <section class="inscription-contenu" aria-labelledby="titre-inscription">
+            <h1 id="titre-inscription">Inscription</h1>
+
+            <?php foreach ($erreurs as $erreur): ?>
+                <p><?= htmlspecialchars($erreur) ?></p>
+            <?php endforeach; ?>
+
+            <?php if ($succes): ?>
+                <p><?= htmlspecialchars($succes) ?></p>
+            <?php endif; ?>
+
+            <form method="POST">
+
+                <label for="pseudo">
+                    Username
+                </label>
+                <br>
+
+                <input
+                    type="text"
+                    id="pseudo"
+                    name="pseudo"
+                    value="<?= htmlspecialchars($pseudo) ?>"
+                    required>
+
+                <br><br>
+
+                <label for="mot_de_passe">
+                    Mot de passe
+                </label>
+                <br>
+
+                <input
+                    type="password"
+                    id="mot_de_passe"
+                    name="mot_de_passe"
+                    required>
+
+                <br><br>
+
+                <label for="email">
+                    Adresse mail
+                </label>
+                <br>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="<?= htmlspecialchars($email) ?>"
+                    required>
+
+                <br><br>
+
+                <button type="submit">
+                    Inscription
+                </button>
+
+            </form>
+
+            <p class="connexion-lien">
+                Tu as déjà un compte ?
+                <a href="connexion.php">Connecte-toi →</a>
+            </p>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <a href="index.php" class="logo">
+            <img src="../images/Logo_trophee.png" alt="FOOTIX">
+        </a>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="reglement.php">Règlement</a>
+                </li>
+                <li>
+                    <a href="contact.php">Contact</a>
+                </li>
+                <li>
+                    <a href="deconnexion.php">Déconnexion</a>
+                </li>
+            </ul>
+        </nav>
+    </footer>
 </body>
 
 </html>
