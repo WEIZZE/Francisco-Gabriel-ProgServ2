@@ -6,6 +6,29 @@ require_once __DIR__ . '/../classes/DatabaseInterface.php';
 require_once __DIR__ . '/../classes/Database.php';
 require_once __DIR__ . '/../classes/Utilisateur/Utilisateur.php';
 require_once __DIR__ . '/../classes/Utilisateur/UtilisateurManager.php';
+require_once __DIR__ . '/traduction.php';
+
+// Langue par défaut
+const DEFAULT_LANGUAGE = 'fr';
+
+// Définit la langue par défaut
+$language = DEFAULT_LANGUAGE;
+
+// Vérifie si le cookie de langue est défini et valide
+if (isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)) {
+    // Si le cookie est défini et valide, utilise la langue du cookie
+    $language = $_COOKIE['language'];
+}
+
+if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)) {
+    // Enregistre la langue dans le cookie pendant un an, puis l'utilise
+    setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365, '/');
+    $language = $_GET['language'];
+}
+
+
+// Langue proposée par le bouton de la navigation
+$otherLanguage = $language === 'fr' ? 'en' : 'fr';
 
 use FootX\UtilisateurManager;
 
@@ -55,18 +78,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/inscription.css">
-    <title>FOOTIX — Inscription</title>
+    <title><?= htmlspecialchars($traduction[$language]['inscription_title']) ?></title>
 </head>
 
 
+
 <body class="inscription">
+
 
     <!-- En-tête -->
     <header class="header">
@@ -74,46 +100,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
                 <li>
-                    <a href="./pronostics.php">Pronostics</a>
+                    <a href="./pronostics.php"><?= htmlspecialchars($traduction[$language]['nav_pronostics']) ?></a>
                 </li>
                 <li>
-                    <a href="./classements.php">Classements</a>
+                    <a href="./classements.php"><?= htmlspecialchars($traduction[$language]['nav_classement']) ?></a>
                 </li>
                 <li>
-                    <a href="./reglement.php">Règlement</a>
+                    <a href="./reglement.php"><?= htmlspecialchars($traduction[$language]['nav_reglement']) ?></a>
                 </li>
                 <li>
-                    <a href="./battles.php">Battles</a>
+                    <a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a>
                 </li>
             </ul>
         </nav>
 
-        <a href="connexion.php">Connexion</a>
+
+        <a href="connexion.php"><?= htmlspecialchars($traduction[$language]['nav_connexion']) ?></a>
     </header>
+
 
     <main>
 
+
         <!-- Inscription -->
         <section class="inscription-contenu" aria-labelledby="titre-inscription">
-            <h1 id="titre-inscription">Inscription</h1>
+            <h1 id="titre-inscription"><?= htmlspecialchars($traduction[$language]['inscription_titre']) ?></h1>
+
 
             <?php foreach ($erreurs as $erreur): ?>
-                <p><?= htmlspecialchars($erreur) ?></p>
+                <p><?= htmlspecialchars($traduction[$language][$erreur] ?? $erreur) ?></p>
             <?php endforeach; ?>
 
+
             <?php if ($succes): ?>
-                <p><?= htmlspecialchars($succes) ?></p>
+                <p><?= htmlspecialchars($traduction[$language][$succes] ?? $succes) ?></p>
             <?php endif; ?>
+
 
             <form method="POST">
 
+
                 <label for="pseudo">
-                    Username
+                    <?= htmlspecialchars($traduction[$language]['inscription_pseudo']) ?>
                 </label>
                 <br>
+
 
                 <input
                     type="text"
@@ -122,12 +157,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     value="<?= htmlspecialchars($pseudo) ?>"
                     required>
 
+
                 <br><br>
 
+
                 <label for="mot_de_passe">
-                    Mot de passe
+                    <?= htmlspecialchars($traduction[$language]['inscription_mot_de_passe']) ?>
                 </label>
                 <br>
+
 
                 <input
                     type="password"
@@ -135,12 +173,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     name="mot_de_passe"
                     required>
 
+
                 <br><br>
 
+
                 <label for="email">
-                    Adresse mail
+                    <?= htmlspecialchars($traduction[$language]['inscription_email']) ?>
                 </label>
                 <br>
+
 
                 <input
                     type="email"
@@ -149,20 +190,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     value="<?= htmlspecialchars($email) ?>"
                     required>
 
+
                 <br><br>
 
+
                 <button type="submit">
-                    Inscription
+                    <?= htmlspecialchars($traduction[$language]['inscription_bouton']) ?>
                 </button>
+
 
             </form>
 
+
             <p class="connexion-lien">
-                Tu as déjà un compte ?
-                <a href="connexion.php">Connecte-toi →</a>
+                <?= htmlspecialchars($traduction[$language]['inscription_deja_compte']) ?>
+                <a href="connexion.php"><?= htmlspecialchars($traduction[$language]['inscription_connecte_toi']) ?></a>
             </p>
         </section>
     </main>
+
 
     <!-- Pied de page -->
     <footer class="footer">
@@ -170,20 +216,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
                 <li>
-                    <a href="reglement.php">Règlement</a>
+                    <a href="reglement.php"><?= htmlspecialchars($traduction[$language]['footer_reglement']) ?></a>
                 </li>
                 <li>
-                    <a href="contact.php">Contact</a>
+                    <a href="contact.php"><?= htmlspecialchars($traduction[$language]['footer_contact']) ?></a>
                 </li>
                 <li>
-                    <a href="deconnexion.php">Déconnexion</a>
+                    <a href="deconnexion.php"><?= htmlspecialchars($traduction[$language]['footer_deconnexion']) ?></a>
                 </li>
             </ul>
         </nav>
     </footer>
 </body>
+
 
 </html>

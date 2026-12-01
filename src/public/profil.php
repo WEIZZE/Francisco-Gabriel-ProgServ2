@@ -7,20 +7,47 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: connexion.php');
     exit();
 }
+
+require_once __DIR__ . '/traduction.php';
+
+// Langue par défaut
+const DEFAULT_LANGUAGE = 'fr';
+
+// Définit la langue par défaut
+$language = DEFAULT_LANGUAGE;
+
+// Vérifie si le cookie de langue est défini et valide
+if (isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)) {
+    // Si le cookie est défini et valide, utilise la langue du cookie
+    $language = $_COOKIE['language'];
+}
+
+if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)) {
+    // Enregistre la langue dans le cookie pendant un an, puis l'utilise
+    setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365, '/');
+    $language = $_GET['language'];
+}
+
+
+// Langue proposée par le bouton de la navigation
+$otherLanguage = $language === 'fr' ? 'en' : 'fr';
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= $language ?>">
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/profil.css">
-    <title>FOOTX - Profil</title>
+    <title><?= htmlspecialchars($traduction[$language]['profil_title']) ?></title>
 </head>
 
+
 <body class="profil">
+
 
     <!-- En-tête -->
     <header class="header">
@@ -28,60 +55,71 @@ if (!isset($_SESSION['user_id'])) {
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
                 <li>
-                    <a href="./pronostics.php">Pronostics</a>
+                    <a href="./pronostics.php"><?= htmlspecialchars($traduction[$language]['nav_pronostics']) ?></a>
                 </li>
                 <li>
-                    <a href="./classements.php">Classements</a>
+                    <a href="./classement.php"><?= htmlspecialchars($traduction[$language]['nav_classement']) ?></a>
                 </li>
                 <li>
-                    <a href="./reglement.php">Règlement</a>
+                    <a href="./reglement.php"><?= htmlspecialchars($traduction[$language]['nav_reglement']) ?></a>
                 </li>
                 <li>
-                    <a href="./battles.php">Battles</a>
+                    <a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a>
                 </li>
             </ul>
         </nav>
     </header>
 
+
     <main class="profil-contenu">
+
 
         <!-- Titre et rang -->
         <section class="profil-entete">
-            <h1 id="titre-profil">Profil de ProProno_77</h1>
+            <h1 id="titre-profil"><?= htmlspecialchars(sprintf($traduction[$language]['profil_titre'], 'ProProno_77')) ?></h1>
+
 
             <!-- Badge du rang -->
             <img src="" alt="" class="profil-rang">
         </section>
 
+
         <div class="profil-grille">
+
 
             <!-- Photo de profil -->
             <img src="" alt="" class="profil-photo">
 
+
             <div class="profil-details">
+
 
                 <!-- Chiffres clés -->
                 <ul class="profil-infos">
-                    <li>N° Pronostics : 1’043</li>
-                    <li>Pronostics gagnés : 953</li>
-                    <li>Pronostics perdus : 90</li>
+                    <li><?= htmlspecialchars($traduction[$language]['profil_nb_pronostics']) ?> <?= nombre(1043, $language) ?></li>
+                    <li><?= htmlspecialchars($traduction[$language]['profil_gagnes']) ?> <?= nombre(953, $language) ?></li>
+                    <li><?= htmlspecialchars($traduction[$language]['profil_perdus']) ?> <?= nombre(90, $language) ?></li>
                 </ul>
+
 
                 <!-- Équipe et description -->
                 <ul class="profil-infos">
-                    <li>Équipe type : FC Barcelone</li>
+                    <li><?= htmlspecialchars($traduction[$language]['profil_equipe']) ?> FC Barcelone</li>
                     <li>
-                        Description : “Je suis le meilleur pronostiqueur
-                        Viens me défier >:D”
+                        <?= htmlspecialchars($traduction[$language]['profil_description']) ?> “Je suis le meilleur pronostiqueur
+                        Viens me défier &gt;:D”
                     </li>
                 </ul>
 
+
                 <!-- Statistiques -->
                 <section class="profil-bloc">
-                    <h2 id="titre-statistiques">Statistiques</h2>
+                    <h2 id="titre-statistiques"><?= htmlspecialchars($traduction[$language]['profil_statistiques']) ?></h2>
+
 
                     <!-- Graphique d'évolution -->
                     <div class="profil-graphique">
@@ -89,22 +127,27 @@ if (!isset($_SESSION['user_id'])) {
                     </div>
                 </section>
 
+
                 <!-- Historique -->
                 <section class="profil-bloc">
-                    <h2 id="titre-historique">Historique</h2>
+                    <h2 id="titre-historique"><?= htmlspecialchars($traduction[$language]['profil_historique']) ?></h2>
+
 
                     <ul class="profil-historique">
-                        <li>3 - PSG VS Liverpool - 2 : Victoire</li>
-                        <li>1 - ManUtd VS ManCity - 2 : Défaite</li>
-                        <li>2 - Real Madrid VS FC Barcelone - 5 : Victoire</li>
+                        <li>3 - PSG VS Liverpool - 2 : <?= htmlspecialchars($traduction[$language]['profil_victoire']) ?></li>
+                        <li>1 - ManUtd VS ManCity - 2 : <?= htmlspecialchars($traduction[$language]['profil_defaite']) ?></li>
+                        <li>2 - Real Madrid VS FC Barcelone - 5 : <?= htmlspecialchars($traduction[$language]['profil_victoire']) ?></li>
                     </ul>
 
-                    <a href="historique.php" class="profil-plus">Voir Plus</a>
+
+                    <a href="historique.php" class="profil-plus"><?= htmlspecialchars($traduction[$language]['profil_voir_plus']) ?></a>
                 </section>
+
 
             </div>
         </div>
     </main>
+
 
     <!-- Pied de page -->
     <footer class="footer">
@@ -112,20 +155,22 @@ if (!isset($_SESSION['user_id'])) {
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
                 <li>
-                    <a href="reglement.php">Règlement</a>
+                    <a href="reglement.php"><?= htmlspecialchars($traduction[$language]['footer_reglement']) ?></a>
                 </li>
                 <li>
-                    <a href="contact.php">Contact</a>
+                    <a href="contact.php"><?= htmlspecialchars($traduction[$language]['footer_contact']) ?></a>
                 </li>
                 <li>
-                    <a href="deconnexion.php">Déconnexion</a>
+                    <a href="deconnexion.php"><?= htmlspecialchars($traduction[$language]['footer_deconnexion']) ?></a>
                 </li>
             </ul>
         </nav>
     </footer>
-    </body>
+</body>
+
 
 </html>

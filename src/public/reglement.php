@@ -1,21 +1,46 @@
+<?php
+require_once __DIR__ . '/traduction.php';
+
+// Langue par défaut
+const DEFAULT_LANGUAGE = 'fr';
+
+// Définit la langue par défaut
+$language = DEFAULT_LANGUAGE;
+
+// Vérifie si le cookie de langue est défini et valide
+if (isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)) {
+    // Si le cookie est défini et valide, utilise la langue du cookie
+    $language = $_COOKIE['language'];
+}
+
+if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)) {
+    // Enregistre la langue dans le cookie pendant un an, puis l'utilise
+    setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365, '/');
+    $language = $_GET['language'];
+}
+
+
+// Langue proposée par le bouton de la navigation
+$otherLanguage = $language === 'fr' ? 'en' : 'fr';
+?>
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/reglement.css">
+    <meta name="description" content="<?= htmlspecialchars($traduction[$language]['reglement_description']) ?>">
 
-    <meta
-        name="description"
-        content="Découvre les règles de FOOTIX : pronostique les résultats, vise le score exact et défie tes amis.">
-
-    <title>FOOTIX — Règlement</title>
+    <title><?= htmlspecialchars($traduction[$language]['reglement_title']) ?></title>
 </head>
 
+
 <body class="reglement">
+
 
     <!-- En-tête -->
     <header class="header">
@@ -23,87 +48,103 @@
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
-                <li><a href="./index.php">Accueil</a></li>
-                <li><a href="./pronostics.php">Pronostics</a></li>
-                <li><a href="./classement.php">Classement</a></li>
+                <li><a href="./index.php"><?= htmlspecialchars($traduction[$language]['nav_accueil']) ?></a></li>
+                <li><a href="./pronostics.php"><?= htmlspecialchars($traduction[$language]['nav_pronostics']) ?></a></li>
+                <li><a href="./classement.php"><?= htmlspecialchars($traduction[$language]['nav_classement']) ?></a></li>
+                <li><a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>
         </nav>
 
-        <a href="connexion.php">Connexion</a>
+
+        <a href="connexion.php"><?= htmlspecialchars($traduction[$language]['nav_connexion']) ?></a>
     </header>
 
+
     <main>
+
 
         <!-- Présentation -->
         <section class="hero">
             <img src="../images/arbitre.webp" alt="" class="hero-image">
 
-            <p class="hero-slogan">Pronostique. Vibre. Domine.</p>
+
+            <p class="hero-slogan"><?= htmlspecialchars($traduction[$language]['slogan']) ?></p>
+
 
             <div class="hero-contenu">
-                <h1 id="titre-reglement">Règlement</h1>
+                <h1 id="titre-reglement"><?= htmlspecialchars($traduction[$language]['reglement_titre']) ?></h1>
+
 
                 <p>
-                    Maîtrisez les règles du jeu et transformez vos
-                    pronostics en victoires.
+                    <?= htmlspecialchars($traduction[$language]['reglement_intro']) ?>
                 </p>
             </div>
         </section>
 
+
         <!-- Règles du jeu -->
         <div class="reglement-contenu">
 
+
             <!-- Choisir l'issue du match -->
             <section class="reglement-etape">
-                <h2 id="titre-issue">Choisis l’issue</h2>
+                <h2 id="titre-issue"><?= htmlspecialchars($traduction[$language]['reglement_issue_titre']) ?></h2>
+
 
                 <div class="reglement-etape-contenu">
                     <p class="reglement-exemple">1 N 2</p>
 
+
                     <p class="reglement-description">
-                        Victoire à domicile, match nul ou victoire à
-                        l’extérieur. Fait ton choix !
+                        <?= htmlspecialchars($traduction[$language]['reglement_issue_texte']) ?>
                     </p>
                 </div>
             </section>
 
+
             <!-- Pronostiquer le score exact -->
             <section
                 class="reglement-etape reglement-etape-inversee">
-                <h2 id="titre-score">Vise le score</h2>
+                <h2 id="titre-score"><?= htmlspecialchars($traduction[$language]['reglement_score_titre']) ?></h2>
+
 
                 <div class="reglement-etape-contenu">
                     <p class="reglement-description">
-                        Pour aller plus loin prédis le score exact et
-                        remporte des points supplémentaires
+                        <?= htmlspecialchars($traduction[$language]['reglement_score_texte']) ?>
                     </p>
+
 
                     <p class="reglement-exemple">3 - 1</p>
                 </div>
             </section>
 
+
             <!-- Gagner des points et progresser -->
             <section
                 class="reglement-etape">
-                <h2 id="titre-progression">Grimpe au sommet</h2>
+                <h2 id="titre-progression"><?= htmlspecialchars($traduction[$language]['reglement_sommet_titre']) ?></h2>
+
 
                 <div class="reglement-etape-contenu">
                     <img
                         src="../images/Winner.png"
-                        alt=""
+                        alt="<?= htmlspecialchars($traduction[$language]['reglement_illustration_alt']) ?>"
                         class="reglement-illustration">
 
+
                     <p class="reglement-description">
-                        Accumule des points, débloque des titres et
-                        défie tes amis en battle
+                        <?= htmlspecialchars($traduction[$language]['reglement_sommet_texte']) ?>
                     </p>
                 </div>
             </section>
 
+
         </div>
     </main>
+
 
     <!-- Pied de page -->
     <footer class="footer">
@@ -111,32 +152,25 @@
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
                 <li>
                     <a href="reglement.php">
-                        Règlement
+                        <?= htmlspecialchars($traduction[$language]['footer_reglement']) ?>
                     </a>
                 </li>
                 <li>
-                    <a href="contact.php">Contact</a>
+                    <a href="contact.php"><?= htmlspecialchars($traduction[$language]['footer_contact']) ?></a>
                 </li>
                 <li>
-                    <a href="connexion.php">Connexion</a>
+                    <a href="connexion.php"><?= htmlspecialchars($traduction[$language]['footer_deconnexion']) ?></a>
                 </li>
             </ul>
         </nav>
     </footer>
 
+
 </body>
 
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
 </html>

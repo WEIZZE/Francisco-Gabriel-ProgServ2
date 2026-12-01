@@ -7,20 +7,46 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: connexion.php');
     exit();
 }
+
+require_once __DIR__ . '/traduction.php';
+
+// Langue par défaut
+const DEFAULT_LANGUAGE = 'fr';
+
+// Définit la langue par défaut
+$language = DEFAULT_LANGUAGE;
+
+// Vérifie si le cookie de langue est défini et valide
+if (isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)) {
+    // Si le cookie est défini et valide, utilise la langue du cookie
+    $language = $_COOKIE['language'];
+}
+
+if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)) {
+    // Enregistre la langue dans le cookie pendant un an, puis l'utilise
+    setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365, '/');
+    $language = $_GET['language'];
+}
+
+// Langue proposée par le bouton de la navigation
+$otherLanguage = $language === 'fr' ? 'en' : 'fr';
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= $language ?>">
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/equipe.css">
-    <title>FOOTX - Equipe</title>
+    <title><?= htmlspecialchars($traduction[$language]['equipe_title']) ?></title>
 </head>
 
+
 <body class="equipe">
+
 
     <!-- En-tête -->
     <header class="header">
@@ -28,52 +54,60 @@ if (!isset($_SESSION['user_id'])) {
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
                 <li>
-                    <a href="./pronostics.php">Pronostics</a>
+                    <a href="./pronostics.php"><?= htmlspecialchars($traduction[$language]['nav_pronostics']) ?></a>
                 </li>
                 <li>
-                    <a href="./classements.php">Classements</a>
+                    <a href="./classements.php"><?= htmlspecialchars($traduction[$language]['nav_classement']) ?></a>
                 </li>
                 <li>
-                    <a href="./reglement.php">Règlement</a>
+                    <a href="./reglement.php"><?= htmlspecialchars($traduction[$language]['nav_reglement']) ?></a>
                 </li>
                 <li>
-                    <a href="./battles.php">Battles</a>
+                    <a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a>
                 </li>
             </ul>
         </nav>
     </header>
 
+
     <main>
+
 
         <!-- Présentation -->
         <section class="hero">
 
+
             <!-- Image du bandeau (mosaïque d'écussons) -->
             <img src="../images/visuel-ligue-des-champions.jpg" alt="" class="hero-image">
 
-            <p class="hero-slogan">Pronostique. Vibre. Domine.</p>
+
+            <p class="hero-slogan"><?= htmlspecialchars($traduction[$language]['slogan']) ?></p>
+
 
             <div class="hero-contenu">
-                <h1 id="titre-equipe">Equipe</h1>
+                <h1 id="titre-equipe"><?= htmlspecialchars($traduction[$language]['equipe_titre']) ?></h1>
+
 
                 <p>
-                    Choisis ton équipe préférée. Elle apparaîtra sur
-                    ton profil et personnalisera ton expérience.
+                    <?= htmlspecialchars($traduction[$language]['equipe_intro']) ?>
                 </p>
             </div>
         </section>
 
+
         <!-- Choix de l'équipe -->
         <section class="equipe-contenu">
+
 
             <!-- Filtres -->
             <nav class="equipe-filtres">
                 <ul>
                     <li>
-                        <a href="equipe.php" class="actif">Global</a>
+                        <a href="equipe.php" class="actif"><?= htmlspecialchars($traduction[$language]['equipe_filtre_global']) ?></a>
                     </li>
                     <li>
                         <a href="equipe.php?ligue=champions-league">Champions League</a>
@@ -87,10 +121,13 @@ if (!isset($_SESSION['user_id'])) {
                 </ul>
             </nav>
 
+
             <!-- Liste des équipes -->
             <form action="equipe.php" method="post">
 
+
                 <ul class="equipe-liste">
+
 
                     <!-- Équipe 1 : FC Barcelone -->
                     <li>
@@ -100,6 +137,7 @@ if (!isset($_SESSION['user_id'])) {
                         </label>
                     </li>
 
+
                     <!-- Équipe 2 : FC Porto (sélectionnée sur la maquette) -->
                     <li>
                         <label class="equipe-carte">
@@ -107,6 +145,7 @@ if (!isset($_SESSION['user_id'])) {
                             <img src="" alt="">
                         </label>
                     </li>
+
 
                     <!-- Équipe 3 : Paris Saint-Germain -->
                     <li>
@@ -116,6 +155,7 @@ if (!isset($_SESSION['user_id'])) {
                         </label>
                     </li>
 
+
                     <!-- Équipe 4 : Manchester City -->
                     <li>
                         <label class="equipe-carte">
@@ -123,6 +163,7 @@ if (!isset($_SESSION['user_id'])) {
                             <img src="" alt="">
                         </label>
                     </li>
+
 
                     <!-- Équipe 5 : Bayern Munich -->
                     <li>
@@ -132,6 +173,7 @@ if (!isset($_SESSION['user_id'])) {
                         </label>
                     </li>
 
+
                     <!-- Équipe 6 : Inter Milan -->
                     <li>
                         <label class="equipe-carte">
@@ -139,6 +181,7 @@ if (!isset($_SESSION['user_id'])) {
                             <img src="" alt="">
                         </label>
                     </li>
+
 
                     <!-- Équipe 7 : Real Madrid -->
                     <li>
@@ -148,6 +191,7 @@ if (!isset($_SESSION['user_id'])) {
                         </label>
                     </li>
 
+
                     <!-- Équipe 8 : Atlético de Madrid -->
                     <li>
                         <label class="equipe-carte">
@@ -155,6 +199,7 @@ if (!isset($_SESSION['user_id'])) {
                             <img src="" alt="">
                         </label>
                     </li>
+
 
                     <!-- Équipe 9 : Galatasaray -->
                     <li>
@@ -164,12 +209,15 @@ if (!isset($_SESSION['user_id'])) {
                         </label>
                     </li>
 
+
                 </ul>
 
-                <button type="submit" class="equipe-valider">Valider mon équipe</button>
+
+                <button type="submit" class="equipe-valider"><?= htmlspecialchars($traduction[$language]['equipe_valider']) ?></button>
             </form>
         </section>
     </main>
+
 
     <!-- Pied de page -->
     <footer class="footer">
@@ -177,20 +225,22 @@ if (!isset($_SESSION['user_id'])) {
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
                 <li>
-                    <a href="reglement.php">Règlement</a>
+                    <a href="reglement.php"><?= htmlspecialchars($traduction[$language]['footer_reglement']) ?></a>
                 </li>
                 <li>
-                    <a href="contact.php">Contact</a>
+                    <a href="contact.php"><?= htmlspecialchars($traduction[$language]['footer_contact']) ?></a>
                 </li>
                 <li>
-                    <a href="deconnexion.php">Déconnexion</a>
+                    <a href="deconnexion.php"><?= htmlspecialchars($traduction[$language]['footer_deconnexion']) ?></a>
                 </li>
             </ul>
         </nav>
     </footer>
 </body>
+
 
 </html>
