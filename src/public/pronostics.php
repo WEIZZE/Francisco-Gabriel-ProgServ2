@@ -13,24 +13,11 @@ const DEFAULT_LANGUAGE = 'fr';
 
 $language = DEFAULT_LANGUAGE;
 
-if (
-    isset($_COOKIE['language']) &&
-    array_key_exists($_COOKIE['language'], $traduction)
-) {
-    $language = $_COOKIE['language'];
-}
+if (isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)
+) {$language = $_COOKIE['language'];}
 
-if (
-    isset($_GET['language']) &&
-    array_key_exists($_GET['language'], $traduction)
-) {
-    setcookie(
-        'language',
-        $_GET['language'],
-        time() + 60 * 60 * 24 * 365,
-        '/'
-    );
-
+if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)
+) {setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365,'/');
     $language = $_GET['language'];
 }
 
