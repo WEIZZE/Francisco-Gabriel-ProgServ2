@@ -161,7 +161,6 @@ $traduction = [
         'pronostics_slogan' => 'Pronostique. Vibre. Domine.',
         'pronostics_description' => 'Tous les matchs, regroupés par compétition et par date.',
         'pronostics_valider' => 'VALIDER',
-        'footer_contact' => 'Contact',
     ],
 
     'en' => [
@@ -324,7 +323,6 @@ $traduction = [
         'pronostics_slogan' => 'Predict. Feel. Dominate.',
         'pronostics_description' => 'All matches grouped by competition and date.',
         'pronostics_valider' => 'SUBMIT',
-        'footer_contact' => 'Contact',
     ],
 ];
 
