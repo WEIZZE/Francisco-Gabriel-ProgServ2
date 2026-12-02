@@ -8,6 +8,25 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 require_once __DIR__ . '/traduction.php';
+require_once __DIR__ . '/../classes/DatabaseInterface.php';
+require_once __DIR__ . '/../classes/Database.php';
+
+require_once __DIR__ . '/../classes/Matchs/Matchs.php';
+require_once __DIR__ . '/../classes/Matchs/MatchsManager.php';
+
+require_once __DIR__ . '/../classes/Competition/Competition.php';
+require_once __DIR__ . '/../classes/Competition/CompetitionManager.php';
+
+require_once __DIR__ . '/../classes/Equipe/Equipe.php';
+require_once __DIR__ . '/../classes/Equipe/EquipeManager.php';
+
+require_once __DIR__ . '/../classes/Pronostic/Pronostic.php';
+require_once __DIR__ . '/../classes/Pronostic/PronosticManager.php';
+
+use FootX\MatchsManager;
+use FootX\CompetitionManager;
+use FootX\EquipeManager;
+use FootX\PronosticManager;
 
 const DEFAULT_LANGUAGE = 'fr';
 
@@ -35,6 +54,17 @@ if (
 }
 
 $otherLanguage = $language === 'fr' ? 'en' : 'fr';
+
+$matchsManager = new MatchsManager();
+
+$competitionManager =
+    new CompetitionManager();
+
+$equipeManager =
+    new EquipeManager();
+
+$pronosticManager =
+    new PronosticManager();
 
 const DATABASE_CONFIGURATION_FILE =
 __DIR__ . '/../config/database.ini';
@@ -91,35 +121,12 @@ $finJourUTC = $finJour
     ->setTimezone($utc)
     ->format('Y-m-d H:i:s');
 
-$requete = $pdo->prepare(
-    "SELECT
-        m.id,
-        m.id_competition,
-        m.date,
-        m.heure_debut,
-        d.nom AS domicile,
-        d.logo AS logo_domicile,
-        e.nom AS exterieur,
-        e.logo AS logo_exterieur
-     FROM matchs AS m
-     JOIN equipes AS d ON d.id = m.id_equipe_d
-     JOIN equipes AS e ON e.id = m.id_equipe_e
-     JOIN statut_match AS s ON s.id = m.id_statut_match
-     WHERE m.id_competition IN (2001, 2021, 2014)
-       AND s.libelle = 'a venir'
-       AND TIMESTAMP(m.date, m.heure_debut) >= ?
-       AND TIMESTAMP(m.date, m.heure_debut) < ?
-       AND TIMESTAMP(m.date, m.heure_debut)
-           > DATE_ADD(UTC_TIMESTAMP(), INTERVAL 5 MINUTE)
-     ORDER BY m.date, m.heure_debut, m.id"
-);
-
-$requete->execute([
-    $debutJourUTC,
-    $finJourUTC
-]);
-
-$matchs = $requete->fetchAll();
+$matchs =
+    $matchsManager
+    ->getMatchsPronosticsDuJour(
+        $debutJourUTC,
+        $finJourUTC
+    );
 
 $competitions = [
     2001 => [
