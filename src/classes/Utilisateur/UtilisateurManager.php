@@ -2,6 +2,8 @@
 
 namespace FootX;
 
+require_once __DIR__ . "/../../public/traduction.php";
+
 use Exception;
 
 class UtilisateurManager {
@@ -43,25 +45,23 @@ class UtilisateurManager {
         string $motDePasse
     ): void {
         if (strlen($pseudo) < 3 || strlen($pseudo) > 30) {
-            throw new Exception('Pseudo invalide');
+            throw new Exception('erreur_pseudo_invalide');
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            throw new Exception('Email invalide');
+            throw new Exception('erreur_email_invalide');
         }
 
         if (strlen($motDePasse) < 8) {
-            throw new Exception(
-                'Le mot de passe doit contenir au moins 8 caractères'
-            );
+            throw new Exception('erreur_mdp_court');
         }
 
         if ($this->pseudoExiste($pseudo)) {
-            throw new Exception('Pseudo déjà utilisé');
+            throw new Exception('erreur_pseudo_existe');
         }
 
         if ($this->emailExiste($email)) {
-            throw new Exception('Email déjà utilisé');
+            throw new Exception('erreur_email_existe');
         }
     }
 

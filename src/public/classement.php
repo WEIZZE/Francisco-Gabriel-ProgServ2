@@ -7,26 +7,56 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: connexion.php');
     exit();
 }
+
+require_once __DIR__ . '/traduction.php';
+
+// Langue par défaut
+const DEFAULT_LANGUAGE = 'fr';
+
+// Définit la langue par défaut
+$language = DEFAULT_LANGUAGE;
+
+// Vérifie si le cookie de langue est défini et valide
+if (isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)) {
+    // Si le cookie est défini et valide, utilise la langue du cookie
+    $language = $_COOKIE['language'];
+}
+
+if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)) {
+    // Enregistre la langue dans le cookie pendant un an, puis l'utilise
+    setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365, '/');
+    $language = $_GET['language'];
+}
+
+
+// Langue proposée par le bouton de la navigation
+$otherLanguage = $language === 'fr' ? 'en' : 'fr';
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/classement.css">
 
+
     <meta
         name="description"
-        content="Consulte le classement des meilleurs pronostiqueurs sur FOOTIX.">
+        content="<?= htmlspecialchars($traduction[$language]['classement_description']) ?>">
 
-    <title>FOOTIX — Classement</title>
+
+    <title><?= htmlspecialchars($traduction[$language]['classement_title']) ?></title>
 </head>
 
+
 <body class="classements">
+
 
     <!-- En-tête -->
     <header class="header">
@@ -34,18 +64,23 @@ if (!isset($_SESSION['user_id'])) {
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
-                <li><a href="./index.php">Accueil</a></li>
-                <li><a href="pronostics.php">Pronostics</a></li>
-                <li><a href="reglement.php">Règlement</a></li>
+                <li><a href="./index.php"><?= htmlspecialchars($traduction[$language]['nav_accueil']) ?></a></li>
+                <li><a href="pronostics.php"><?= htmlspecialchars($traduction[$language]['nav_pronostics']) ?></a></li>
+                <li><a href="reglement.php"><?= htmlspecialchars($traduction[$language]['nav_reglement']) ?></a></li>
+                <li><a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>
         </nav>
 
-        <a href="connexion.php">Connexion</a>
+
+        <a href="connexion.php"><?= htmlspecialchars($traduction[$language]['nav_connexion']) ?></a>
     </header>
 
+
     <main>
+
 
         <!-- Présentation -->
         <section class="hero">
@@ -54,39 +89,45 @@ if (!isset($_SESSION['user_id'])) {
                 alt=""
                 class="hero-image">
 
-            <p class="hero-slogan">Pronostique. Vibre. Domine.</p>
+
+            <p class="hero-slogan"><?= htmlspecialchars($traduction[$language]['slogan']) ?></p>
+
 
             <div class="hero-contenu">
-                <h1>Classement</h1>
+                <h1><?= htmlspecialchars($traduction[$language]['classement_titre']) ?></h1>
+
 
                 <p>
-                    Qui sont les vrais experts ? Consultez le
-                    classement officiel des meilleurs pronostiqueurs.
+                    <?= htmlspecialchars($traduction[$language]['classement_intro']) ?>
                 </p>
             </div>
         </section>
 
+
         <!-- Classement des joueurs -->
         <div class="classements-contenu">
 
+
             <!-- Filtres -->
             <div class="classements-filtres">
-                <button type="button" class="actif">Global</button>
+                <button type="button" class="actif"><?= htmlspecialchars($traduction[$language]['classement_filtre_global']) ?></button>
                 <button type="button">Champions League</button>
                 <button type="button">Premier League</button>
                 <button type="button">La Liga</button>
             </div>
 
+
             <!-- Tableau -->
             <table class="classements-tableau">
                 <thead>
                     <tr>
-                        <th scope="col">N°</th>
-                        <th scope="col">Profil</th>
-                        <th scope="col">Points</th>
-                        <th scope="col">Rang</th>
+                        <th scope="col"><?= htmlspecialchars($traduction[$language]['classement_col_numero']) ?></th>
+                        <th scope="col"><?= htmlspecialchars($traduction[$language]['classement_col_profil']) ?></th>
+                        <th scope="col"><?= htmlspecialchars($traduction[$language]['classement_col_points']) ?></th>
+                        <th scope="col"><?= htmlspecialchars($traduction[$language]['classement_col_rang']) ?></th>
                     </tr>
                 </thead>
+
 
                 <tbody>
                     <tr>
@@ -99,9 +140,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>9'784</td>
                         <td>
-                            <img src="../images/RankChallenger.webp" alt="Rang 1">
+                            <img src="../images/RankChallenger.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 1">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>02</td>
@@ -113,9 +155,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>9'327</td>
                         <td>
-                            <img src="../images/RankChallenger.webp" alt="Rang 1">
+                            <img src="../images/RankChallenger.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 1">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>03</td>
@@ -127,9 +170,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>8'583</td>
                         <td>
-                            <img src="../images/RankMaster.webp" alt="Rang 2">
+                            <img src="../images/RankMaster.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 2">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>04</td>
@@ -141,9 +185,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>8'351</td>
                         <td>
-                            <img src="../images/RankMaster.webp" alt="Rang 2">
+                            <img src="../images/RankMaster.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 2">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>05</td>
@@ -155,9 +200,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>7'980</td>
                         <td>
-                            <img src="../images/RankGold.webp" alt="Rang 3">
+                            <img src="../images/RankGold.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 3">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>06</td>
@@ -169,9 +215,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>7'593</td>
                         <td>
-                            <img src="../images/RankGold.webp" alt="Rang 3">
+                            <img src="../images/RankGold.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 3">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>07</td>
@@ -183,9 +230,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>7'443</td>
                         <td>
-                            <img src="../images/RankSilver.webp" alt="Rang 3">
+                            <img src="../images/RankSilver.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 3">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>08</td>
@@ -197,9 +245,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>6'826</td>
                         <td>
-                            <img src="../images/RankSilver.webp" alt="Rang 4">
+                            <img src="../images/RankSilver.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 4">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>09</td>
@@ -211,9 +260,10 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>6'535</td>
                         <td>
-                            <img src="../images/RankBronze.webp" alt="Rang 4">
+                            <img src="../images/RankBronze.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 4">
                         </td>
                     </tr>
+
 
                     <tr>
                         <td>10</td>
@@ -225,14 +275,16 @@ if (!isset($_SESSION['user_id'])) {
                         </td>
                         <td>6'323</td>
                         <td>
-                            <img src="../images/RankBronze.webp" alt="Rang 4">
+                            <img src="../images/RankBronze.webp" alt="<?= htmlspecialchars($traduction[$language]['classement_rang_alt']) ?> 4">
                         </td>
                     </tr>
                 </tbody>
             </table>
 
+
         </div>
     </main>
+
 
     <!-- Pied de page -->
     <footer class="footer">
@@ -240,15 +292,18 @@ if (!isset($_SESSION['user_id'])) {
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
 
+
         <nav>
             <ul>
-                <li><a href="reglement.php">Règlement</a></li>
-                <li><a href="contact.php">Contact</a></li>
-                <li><a href="connexion.php">Connexion</a></li>
+                <li><a href="reglement.php"><?= htmlspecialchars($traduction[$language]['footer_reglement']) ?></a></li>
+                <li><a href="contact.php"><?= htmlspecialchars($traduction[$language]['footer_contact']) ?></a></li>
+                <li><a href="connexion.php"><?= htmlspecialchars($traduction[$language]['footer_connexion']) ?></a></li>
             </ul>
         </nav>
     </footer>
 
+
 </body>
+
 
 </html>

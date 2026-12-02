@@ -1,13 +1,37 @@
+<?php
+require_once __DIR__ . '/traduction.php';
+
+// Langue par défaut
+const DEFAULT_LANGUAGE = 'fr';
+
+// Définit la langue par défaut
+$language = DEFAULT_LANGUAGE;
+
+// Vérifie si le cookie de langue est défini et valide
+if (isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)) {
+    // Si le cookie est défini et valide, utilise la langue du cookie
+    $language = $_COOKIE['language'];
+}
+
+if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)) {
+    // Enregistre la langue dans le cookie pendant un an, puis l'utilise
+    setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365, '/');
+    $language = $_GET['language'];
+}
+
+// Langue proposée par le bouton de la navigation
+$otherLanguage = $language === 'fr' ? 'en' : 'fr';
+?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/accueil.css">
-    <meta name="description" content="Fais tes pronostics de football et défie tes amis sur FOOTIX.">
-    <title>FOOTIX — Accueil</title>
+    <meta name="description" content="<?= $traduction[$language]['accueil_description'] ?>">
+    <title><?= $traduction[$language]['accueil_title'] ?></title>
 </head>
 
 <body class="accueil">
@@ -20,13 +44,15 @@
 
         <nav>
             <ul>
-                <li><a href="./pronostics.php">Pronostics</a></li>
-                <li><a href="./classement.php">Classement</a></li>
-                <li><a href="./reglement.php">Règlement</a></li>
+                <li><a href="./pronostics.php"><?= $traduction[$language]['nav_pronostics'] ?></a></li>
+                <li><a href="./classement.php"><?= $traduction[$language]['nav_classement'] ?></a></li>
+                <li><a href="./reglement.php"><?= $traduction[$language]['nav_reglement'] ?></a></li>
+                <li><a href="./equipe.php"><?= $traduction[$language]['nav_equipe'] ?></a></li>
+                <li><a href="?language=<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>
         </nav>
 
-        <a href="connexion.php">Connexion</a>
+        <a href="connexion.php"><?= $traduction[$language]['nav_connexion'] ?></a>
     </header>
 
     <main>
@@ -35,22 +61,21 @@
         <section class="hero">
             <img src="../images/Accueil_hero.jpg" alt="" class="hero-image">
 
-            <p class="hero-slogan">Pronostique. Vibre. Domine.</p>
+            <p class="hero-slogan"><?= $traduction[$language]['slogan'] ?></p>
 
             <div class="hero-contenu">
                 <h1 id="titre-accueil">
-                    Le foot se joue avant le coup d’envoi
+                    <?= $traduction[$language]['accueil_hero_debut'] ?>
                 </h1>
 
                 <div class="hero-presentation">
                     <p>
-                        Fais tes pronostics, gagne des points,
-                        et deviens une légende des championnats.
+                        <?= $traduction[$language]['accueil_hero_texte'] ?>
                     </p>
 
                     <div class="hero-actions">
-                        <a href="inscription.php">Inscription</a>
-                        <a href="connexion.php">Connexion</a>
+                        <a href="inscription.php"><?= $traduction[$language]['accueil_inscription'] ?></a>
+                        <a href="connexion.php"><?= $traduction[$language]['nav_connexion'] ?></a>
                     </div>
                 </div>
             </div>
@@ -59,15 +84,15 @@
         <!-- Match à la une -->
         <section class="match-section">
             <header>
-                <h2 id="titre-match">À toi de jouer.</h2>
+                <h2 id="titre-match"><?= $traduction[$language]['accueil_match_titre'] ?></h2>
 
-                <p>Fais tes pronostics, gagne des points, et deviens une légende des championnats.</p>
+                <p><?= $traduction[$language]['accueil_match_texte'] ?></p>
             </header>
 
             <article class="match">
                 <header>
-                    <h3>FC Porto contre FC Barcelone</h3>
-                    <p>Mardi 18 mars</p>
+                    <h3><?= $traduction[$language]['accueil_match_nom'] ?></h3>
+                    <p><?= $traduction[$language]['accueil_match_jour'] ?></p>
                     <p>21:00</p>
                 </header>
 
@@ -85,44 +110,42 @@
 
                     <div class="equipe">
                         <img src="../images/FC_Barcelona.svg.webp" alt="Écusson du FC Barcelone">
-                        <p>FC Barcelone</p>
+                        <p><?= $traduction[$language]['accueil_barcelone'] ?></p>
                     </div>
                 </div>
 
                 <ul class="match-issues">
-                    <li>1 — Victoire du FC Porto</li>
-                    <li>N — Match nul</li>
-                    <li>2 — Victoire du FC Barcelone</li>
+                    <li><?= $traduction[$language]['accueil_issue_1'] ?></li>
+                    <li><?= $traduction[$language]['accueil_issue_n'] ?></li>
+                    <li><?= $traduction[$language]['accueil_issue_2'] ?></li>
                 </ul>
 
-                <a href="./pronostics.php">Pronostique maintenant</a>
+                <a href="./pronostics.php"><?= $traduction[$language]['accueil_pronostiquer'] ?></a>
             </article>
         </section>
 
         <!-- Aperçu du classement -->
         <section class="classement-section">
             <div class="classement-presentation">
-                <h2 id="titre-classement">Qui lit le mieux le jeu ?</h2>
+                <h2 id="titre-classement"><?= $traduction[$language]['accueil_classement_titre'] ?></h2>
 
                 <p>
-                    Chaque bon choix te rapproche du sommet.
-                    Les scores exacts font la différence entre
-                    les bons et les légendes.
+                    <?= $traduction[$language]['accueil_classement_texte'] ?>
                 </p>
 
                 <a href="classement.php">
-                    Voir le classement complet →
+                    <?= $traduction[$language]['accueil_classement_lien'] ?>
                 </a>
             </div>
 
             <table class="classement-tableau">
-                <caption>Classement global — aperçu</caption>
+                <caption><?= $traduction[$language]['accueil_classement_legende'] ?></caption>
 
                 <thead>
                     <tr>
-                        <th scope="col">Position</th>
-                        <th scope="col">Joueur</th>
-                        <th scope="col">Points</th>
+                        <th scope="col"><?= $traduction[$language]['accueil_col_position'] ?></th>
+                        <th scope="col"><?= $traduction[$language]['accueil_col_joueur'] ?></th>
+                        <th scope="col"><?= $traduction[$language]['accueil_col_points'] ?></th>
                     </tr>
                 </thead>
 
@@ -147,7 +170,7 @@
 
                     <tr>
                         <td>28</td>
-                        <th scope="row">Vous</th>
+                        <th scope="row"><?= $traduction[$language]['accueil_vous'] ?></th>
                         <td>1 840</td>
                     </tr>
                 </tbody>
@@ -157,27 +180,27 @@
         <!-- Fonctionnement -->
         <section class="fonctionnement">
             <h2 id="titre-fonctionnement">
-                Simple à jouer.<br>
-                Dur à maîtriser.
+                <?= $traduction[$language]['accueil_fonct_ligne1'] ?><br>
+                <?= $traduction[$language]['accueil_fonct_ligne2'] ?>
             </h2>
 
             <ol class="fonctionnement-etapes">
                 <li>
                     <p>1 N 2</p>
-                    <h3>Choisis l’issue</h3>
-                    <p>Victoire à domicile, match nul ou victoire à l’extérieur.</p>
+                    <h3><?= $traduction[$language]['accueil_etape1_titre'] ?></h3>
+                    <p><?= $traduction[$language]['accueil_etape1_texte'] ?></p>
                 </li>
 
                 <li>
                     <p>3 - 1</p>
-                    <h3>Vise le score</h3>
-                    <p>Affûte ton pronostic avec un score exact pour remporter un maximum de points.</p>
+                    <h3><?= $traduction[$language]['accueil_etape2_titre'] ?></h3>
+                    <p><?= $traduction[$language]['accueil_etape2_texte'] ?></p>
                 </li>
 
                 <li>
                     <img src="../images/Winner.png" id="Winner">
-                    <h3>Grimpe au sommet</h3>
-                    <p>Accumule des points et débloque des titres.</p>
+                    <h3><?= $traduction[$language]['accueil_etape3_titre'] ?></h3>
+                    <p><?= $traduction[$language]['accueil_etape3_texte'] ?></p>
                 </li>
             </ol>
         </section>
@@ -191,16 +214,14 @@
 
         <nav>
             <ul>
-                <li><a href="./reglement.php">Règlement</a></li>
-                <li><a href="./contact.php">Contact</a></li>
-                <li><a href="./connexion.php">Connexion</a></li>
+                <li><a href="./reglement.php"><?= $traduction[$language]['footer_reglement'] ?></a></li>
+                <li><a href="./contact.php"><?= $traduction[$language]['footer_contact'] ?></a></li>
+                <li><a href="./connexion.php"><?= $traduction[$language]['footer_deconnexion'] ?></a></li>
                 <li><a href="./deconnexion.php">Deconnexion</a></li>
             </ul>
         </nav>
     </footer>
 
-
-
-
+</body>
 
 </html>
