@@ -158,6 +158,10 @@ $traduction = [
         'competition_champions_league' => 'Champions League',
         'competition_premier_league' => 'Premier League',
         'competition_laliga' => 'LaLiga — Primera Division',
+        'pronostics_slogan' => 'Pronostique. Vibre. Domine.',
+        'pronostics_description' => 'Tous les matchs, regroupés par compétition et par date.',
+        'pronostics_valider' => 'VALIDER',
+        'footer_contact' => 'Contact',
     ],
 
     'en' => [
@@ -306,7 +310,7 @@ $traduction = [
         'profil_defaite'         => 'Loss',
         'profil_voir_plus'       => 'See more',
 
-        //PREDICTIONS
+        //PRONOSTICS
         'pronostics_title' => 'FOOTIX — Predictions',
         'pronostics_titre' => 'Matches of',
         'pronostics_horaires' => 'Times are displayed in Swiss time.',
@@ -317,6 +321,10 @@ $traduction = [
         'competition_champions_league' => 'Champions League',
         'competition_premier_league' => 'Premier League',
         'competition_laliga' => 'LaLiga — Primera Division',
+        'pronostics_slogan' => 'Predict. Feel. Dominate.',
+        'pronostics_description' => 'All matches grouped by competition and date.',
+        'pronostics_valider' => 'SUBMIT',
+        'footer_contact' => 'Contact',
     ],
 ];
 

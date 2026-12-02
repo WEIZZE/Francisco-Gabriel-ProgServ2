@@ -145,6 +145,30 @@ foreach ($matchs as $match) {
         $match;
 }
 
+if ($language === 'fr') {
+
+    $jours = [
+        'Monday' => 'LUNDI',
+        'Tuesday' => 'MARDI',
+        'Wednesday' => 'MERCREDI',
+        'Thursday' => 'JEUDI',
+        'Friday' => 'VENDREDI',
+        'Saturday' => 'SAMEDI',
+        'Sunday' => 'DIMANCHE'
+    ];
+} else {
+
+    $jours = [
+        'Monday' => 'MONDAY',
+        'Tuesday' => 'TUESDAY',
+        'Wednesday' => 'WEDNESDAY',
+        'Thursday' => 'THURSDAY',
+        'Friday' => 'FRIDAY',
+        'Saturday' => 'SATURDAY',
+        'Sunday' => 'SUNDAY'
+    ];
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -152,182 +176,243 @@ foreach ($matchs as $match) {
 
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>
         <?= $traduction[$language]['pronostics_title'] ?>
     </title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/pronostics.css">
 </head>
 
-<body>
+<body class="pronostics">
 
-    <header>
+    <header class="header">
+
+        <a href="index.php" class="logo">
+            <img src="../images/Logo_trophee.png" alt="Footix">
+        </a>
 
         <nav>
+            <ul>
+                <li>
+                    <a href="index.php">
+                        <?= $traduction[$language]['nav_accueil'] ?>
+                    </a>
+                </li>
 
-            <a href="index.php">
-                FOOTIX
-            </a>
+                <li>
+                    <a href="pronostics.php">
+                        <?= $traduction[$language]['nav_pronostics'] ?>
+                    </a>
+                </li>
 
-            <a href="index.php">
-                <?= $traduction[$language]['nav_accueil'] ?>
-            </a>
+                <li>
+                    <a href="classement.php">
+                        <?= $traduction[$language]['nav_classement'] ?>
+                    </a>
+                </li>
 
-            <a href="pronostics.php">
-                <?= $traduction[$language]['nav_pronostics'] ?>
-            </a>
+                <li>
+                    <a href="reglement.php">
+                        <?= $traduction[$language]['nav_reglement'] ?>
+                    </a>
+                </li>
 
-            <a href="classement.php">
-                <?= $traduction[$language]['nav_classement'] ?>
-            </a>
-
-            <a href="reglement.php">
-                <?= $traduction[$language]['nav_reglement'] ?>
-            </a>
-
-            <a href="?language=<?= $otherLanguage ?>">
-                <?= strtoupper($otherLanguage) ?>
-            </a>
-
+                <li>
+                    <a href="?language=<?= $otherLanguage ?>">
+                        <?= strtoupper($otherLanguage) ?>
+                    </a>
+                </li>
+            </ul>
         </nav>
+
+        <a href="profil.php">
+            P
+        </a>
 
     </header>
 
     <main>
 
-        <h1>
+        <section class="hero">
 
-            <?= $traduction[$language]['pronostics_titre'] ?>
+            <img
+                src="../images/pronostics.jpeg"
+                alt=""
+                class="hero-image">
 
-            <?= e(
-                $debutJour->format('d/m/Y')
-            ) ?>
+            <p class="hero-slogan">
+                <?= $traduction[$language]['pronostics_slogan'] ?>
+            </p>
 
-        </h1>
+            <div class="hero-contenu">
 
-        <p>
-            <?= $traduction[$language]['pronostics_horaires'] ?>
-        </p>
+                <h1>
+                    <?= $traduction[$language]['nav_pronostics'] ?>
+                </h1>
 
-        <p>
-            <?= $traduction[$language]['pronostics_ouverts'] ?>
-        </p>
+                <p>
+                    <?= $traduction[$language]['pronostics_description'] ?>
+                </p>
 
-        <?php foreach ($competitions as $competition): ?>
+            </div>
 
-            <section>
+        </section>
 
-                <h2>
-                    <?= e($competition['nom']) ?>
-                </h2>
+        <section class="pronostics-contenu">
 
-                <?php if ($competition['matchs'] === []): ?>
+            <h1>
+                <?= $traduction[$language]['pronostics_titre'] ?>
+                <?= e($debutJour->format('d/m/Y')) ?>
+            </h1>
 
-                    <p>
-                        <?= $traduction[$language]['pronostics_aucun_match'] ?>
-                    </p>
+            <p>
+                <?= $traduction[$language]['pronostics_horaires'] ?>
+            </p>
 
-                <?php else: ?>
+            <p>
+                <?= $traduction[$language]['pronostics_ouverts'] ?>
+            </p>
 
-                    <?php foreach ($competition['matchs'] as $match): ?>
+            <?php foreach ($competitions as $competition): ?>
 
-                        <?php
+                <section class="competition">
 
-                        $debut =
-                            (new DateTimeImmutable(
-                                $match['date']
-                                    . ' '
-                                    . $match['heure_debut'],
-                                $utc
-                            ))->setTimezone(
-                                $fuseauSuisse
-                            );
+                    <h2>
+                        <?= e($competition['nom']) ?>
+                    </h2>
 
-                        $cloture =
-                            $debut->modify(
-                                '-5 minutes'
-                            );
+                    <?php if ($competition['matchs'] === []): ?>
 
-                        ?>
+                        <p class="competition-vide">
+                            <?= $traduction[$language]['pronostics_aucun_match'] ?>
+                        </p>
 
-                        <article>
+                    <?php else: ?>
 
-                            <h3>
+                        <?php foreach ($competition['matchs'] as $match): ?>
 
-                                <div>
+                            <?php
 
-                                    <img
-                                        src="<?= e($match['logo_domicile']) ?>"
-                                        alt=""
-                                        width="100"
-                                        height="100">
+                            $debut =
+                                (new DateTimeImmutable(
+                                    $match['date'] . ' ' . $match['heure_debut'],
+                                    $utc
+                                ))->setTimezone(
+                                    $fuseauSuisse
+                                );
 
-                                    <?= e($match['domicile']) ?>
+
+                            $cloture =
+                                $debut->modify('-5 minutes');
+
+                            ?>
+
+                            <article class="match">
+
+                                <div class="match-date">
+
+                                    <?= $jours[$debut->format('l')] . ' ' . $debut->format('d/m') ?>
+
+                                    <div class="match-prono">
+                                        <button>1</button>
+                                        <button>N</button>
+                                        <button>2</button>
+                                    </div>
 
                                 </div>
 
-                                <div>
+                                <div class="match-centre">
 
-                                    <img
-                                        src="<?= e($match['logo_exterieur']) ?>"
-                                        alt=""
-                                        width="100"
-                                        height="100">
+                                    <div class="equipe">
 
-                                    <?= e($match['exterieur']) ?>
+                                        <img
+                                            src="<?= e($match['logo_domicile']) ?>"
+                                            alt="">
+
+                                        <span>
+                                            <?= e($match['domicile']) ?>
+                                        </span>
+
+                                    </div>
+
+                                    <div class="score">
+
+                                        <input type="number">
+                                        VS
+                                        <input type="number">
+
+                                    </div>
+
+                                    <div class="equipe">
+
+                                        <img
+                                            src="<?= e($match['logo_exterieur']) ?>"
+                                            alt="">
+
+                                        <span>
+                                            <?= e($match['exterieur']) ?>
+                                        </span>
+
+                                    </div>
 
                                 </div>
 
-                            </h3>
+                                <div class="match-actions">
 
-                            <p>
+                                    <div class="match-heure">
+                                        <?= e($debut->format('H:i')) ?>
+                                    </div>
 
-                                <?= $traduction[$language]['pronostics_coup_envoi'] ?>
+                                    <button>
+                                        <?= $traduction[$language]['pronostics_valider'] ?>
+                                    </button>
 
-                                <?= e(
-                                    $debut->format(
-                                        'd/m/Y H:i'
-                                    )
-                                ) ?>
+                                </div>
 
-                            </p>
+                            </article>
 
-                            <p>
+                        <?php endforeach; ?>
 
-                                <?= $traduction[$language]['pronostics_cloture'] ?>
+                    <?php endif; ?>
 
-                                <?= e(
-                                    $cloture->format(
-                                        'H:i'
-                                    )
-                                ) ?>
+                </section>
 
-                            </p>
+            <?php endforeach; ?>
 
-                        </article>
-
-                    <?php endforeach; ?>
-
-                <?php endif; ?>
-
-            </section>
-
-        <?php endforeach; ?>
+        </section>
 
     </main>
 
-    <footer>
+    <footer class="footer">
 
-        <a href="reglement.php">
-            <?= $traduction[$language]['footer_reglement'] ?>
+        <a href="index.php" class="logo">
+            FOOTIX
         </a>
 
-        <a href="deconnexion.php">
-            <?= $traduction[$language]['footer_deconnexion'] ?>
-        </a>
+        <nav>
+            <ul>
+                <li>
+                    <a href="reglement.php">
+                        <?= $traduction[$language]['footer_reglement'] ?>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact.php">
+                        <?= $traduction[$language]['footer_contact'] ?>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="deconnexion.php">
+                        <?= $traduction[$language]['footer_deconnexion'] ?>
+                    </a>
+                </li>
+            </ul>
+        </nav>
 
     </footer>
 
