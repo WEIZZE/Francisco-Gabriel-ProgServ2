@@ -1,0 +1,197 @@
+/* PAGE PRNOSTICS */
+
+.pronostics-contenu {
+	padding: 70px 7% 120px;
+}
+
+/* TITRE */
+
+.pronostics-contenu > h1 {
+	margin-bottom: 10px;
+}
+
+.pronostics-contenu > p {
+	margin-bottom: 5px;
+}
+
+/* COMPETITIONS */
+
+.pronostics-contenu section {
+	margin-top: 70px;
+}
+
+.pronostics-contenu section h2 {
+	margin-bottom: 25px;
+	padding-bottom: 15px;
+	border-bottom: 4px solid #111;
+}
+
+/* MATCH */
+
+.pronostics-contenu article {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	gap: 30px;
+
+	padding: 25px;
+
+	margin-bottom: 18px;
+
+	background: #d9d9d9;
+}
+
+/* EQUIPES */
+
+.pronostics-contenu h3 {
+	display: flex;
+	align-items: center;
+	gap: 40px;
+
+	font-size: 18px;
+	font-weight: normal;
+}
+
+.pronostics-contenu h3 div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.pronostics-contenu h3 img {
+	width: 90px;
+	height: 90px;
+	object-fit: contain;
+}
+
+.pronostics-contenu h3::after {
+	content: "VS";
+	color: #426741;
+	font-size: 36px;
+	font-weight: 700;
+}
+
+/* INFOS */
+
+.pronostics-contenu article p {
+	white-space: nowrap;
+}
+
+/* AUCUN MATCH */
+
+.pronostics-contenu section > p {
+	padding: 20px 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+	.pronostics-contenu article {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.pronostics-contenu h3 {
+		flex-direction: column;
+	}
+}
+
+.match {
+	display: grid;
+	grid-template-columns: 180px 1fr 140px;
+	align-items: center;
+	gap: 30px;
+}
+
+.match-date {
+	font-size: 18px;
+	font-weight: bold;
+}
+
+.match-prono {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+.match-prono button {
+	width: 42px;
+	height: 42px;
+	border: none;
+	background: white;
+	color: #426741;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.match-prono button:hover {
+	background: #d9fc9b;
+}
+
+.match-centre {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 40px;
+}
+
+.equipe {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.equipe img {
+	width: 100px;
+	height: 100px;
+	object-fit: contain;
+}
+
+.score {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+
+	font-size: 42px;
+	font-weight: 700;
+	color: #426741;
+}
+
+.score span {
+	width: 50px;
+	height: 50px;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	background: white;
+}
+
+.match-actions {
+	text-align: center;
+}
+
+.match-heure {
+	font-size: 36px;
+	font-weight: bold;
+	margin-bottom: 15px;
+}
+
+.match-actions button {
+	width: 100%;
+	border: none;
+	padding: 12px;
+	background: #d9fc9b;
+	color: #426741;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.match-actions button:hover {
+	background: #426741;
+	color: white;
+}
