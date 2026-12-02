@@ -64,11 +64,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-
-
 <!DOCTYPE html>
 <html lang="<?= $language ?>">
-
 
 <head>
     <meta charset="UTF-8">
@@ -78,16 +75,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title><?= htmlspecialchars($traduction[$language]['connexion_title']) ?></title>
 </head>
 
-
 <body class="connexion">
-
 
     <!-- En-tête -->
     <header class="header">
         <a href="index.php" class="logo">
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
-
 
         <nav>
             <ul>
@@ -109,14 +103,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </ul>
         </nav>
 
-
         <a href="inscription.php"><?= htmlspecialchars($traduction[$language]['nav_inscription']) ?></a>
     </header>
 
-
     <main>
-
-
         <!-- Connexion -->
         <section class="connexion-contenu">
             <h1 id="titre-connexion"><?= htmlspecialchars($traduction[$language]['connexion_titre']) ?></h1>
@@ -126,15 +116,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p><?= htmlspecialchars($traduction[$language][$erreur] ?? $erreur) ?></p>
             <?php endforeach; ?>
 
-
             <form method="POST">
-
 
                 <label for="email">
                     <?= htmlspecialchars($traduction[$language]['connexion_email']) ?>
                 </label>
                 <br>
-
 
                 <input
                     type="email"
@@ -143,15 +130,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     value="<?= htmlspecialchars($email) ?>"
                     required>
 
-
                 <br><br>
-
 
                 <label for="mot_de_passe">
                     <?= htmlspecialchars($traduction[$language]['connexion_mot_de_passe']) ?>
                 </label>
                 <br>
-
 
                 <input
                     type="password"
@@ -159,17 +143,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     name="mot_de_passe"
                     required>
 
-
                 <br><br>
-
 
                 <button type="submit">
                     <?= htmlspecialchars($traduction[$language]['connexion_bouton']) ?>
                 </button>
 
-
             </form>
-
 
             <p class="inscription-lien">
                 <?= htmlspecialchars($traduction[$language]['connexion_pas_de_compte']) ?>
@@ -180,13 +160,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </section>
     </main>
 
-
     <!-- Pied de page -->
     <footer class="footer">
         <a href="index.php" class="logo">
             <img src="../images/Logo_trophee.png" alt="FOOTIX">
         </a>
-
 
         <nav>
             <ul>
@@ -202,9 +180,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </ul>
         </nav>
     </footer>
-
-
 </body>
-
 
 </html>

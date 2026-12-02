@@ -19,7 +19,6 @@ if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)
     $language = $_GET['language'];
 }
 
-
 // Langue proposée par le bouton de la navigation
 $otherLanguage = $language === 'fr' ? 'en' : 'fr';
 ?>
@@ -48,6 +47,7 @@ $otherLanguage = $language === 'fr' ? 'en' : 'fr';
                 <li><a href="./pronostics.php"><?= $traduction[$language]['nav_pronostics'] ?></a></li>
                 <li><a href="./classement.php"><?= $traduction[$language]['nav_classement'] ?></a></li>
                 <li><a href="./reglement.php"><?= $traduction[$language]['nav_reglement'] ?></a></li>
+                <li><a href="./equipe.php"><?= $traduction[$language]['nav_equipe'] ?></a></li>
                 <li><a href="?language=<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>
         </nav>

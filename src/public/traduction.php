@@ -7,6 +7,7 @@ $traduction = [
         'nav_pronostics'   => 'Pronostics',
         'nav_classement'  => 'Classement',
         'nav_reglement'    => 'Règlement',
+        'nav_equipe' => 'Équipe',
         'nav_connexion'    => 'Connexion',
         'nav_inscription'       => 'Inscription',
         'footer_reglement' => 'Règlement',
@@ -144,6 +145,19 @@ $traduction = [
         'profil_victoire'        => 'Victoire',
         'profil_defaite'         => 'Défaite',
         'profil_voir_plus'       => 'Voir Plus',
+
+        //PRONOSTICS
+
+        'pronostics_title' => 'FOOTIX — Pronostics',
+        'pronostics_titre' => 'Matchs du',
+        'pronostics_horaires' => 'Horaires affichés à l’heure suisse.',
+        'pronostics_ouverts' => 'Seuls les matchs encore ouverts aux pronostics sont affichés.',
+        'pronostics_aucun_match' => 'Il n’y a pas de matchs aujourd’hui',
+        'pronostics_coup_envoi' => 'Coup d’envoi :',
+        'pronostics_cloture' => 'Clôture des pronostics :',
+        'competition_champions_league' => 'Champions League',
+        'competition_premier_league' => 'Premier League',
+        'competition_laliga' => 'LaLiga — Primera Division',
     ],
 
     'en' => [
@@ -152,6 +166,7 @@ $traduction = [
         'nav_pronostics'   => 'Bets',
         'nav_classement'  => 'Rankings',
         'nav_reglement'    => 'Rules',
+        'nav_equipe' => 'Team',
         'nav_connexion'    => 'Log in',
         'nav_inscription'       => 'Sign In',
         'footer_reglement' => 'Rules',
@@ -291,6 +306,17 @@ $traduction = [
         'profil_defaite'         => 'Loss',
         'profil_voir_plus'       => 'See more',
 
+        //PREDICTIONS
+        'pronostics_title' => 'FOOTIX — Predictions',
+        'pronostics_titre' => 'Matches of',
+        'pronostics_horaires' => 'Times are displayed in Swiss time.',
+        'pronostics_ouverts' => 'Only matches still open for predictions are displayed.',
+        'pronostics_aucun_match' => 'There are no matches today',
+        'pronostics_coup_envoi' => 'Kick-off:',
+        'pronostics_cloture' => 'Prediction deadline:',
+        'competition_champions_league' => 'Champions League',
+        'competition_premier_league' => 'Premier League',
+        'competition_laliga' => 'LaLiga — Primera Division',
     ],
 ];
 
@@ -319,4 +345,3 @@ function nombre(int $n, string $language): string {
         ? number_format($n, 0, ',', '’')
         : number_format($n, 0, '.', ',');
 }
-?>

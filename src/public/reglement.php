@@ -19,7 +19,6 @@ if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)
     $language = $_GET['language'];
 }
 
-
 // Langue proposée par le bouton de la navigation
 $otherLanguage = $language === 'fr' ? 'en' : 'fr';
 ?>
