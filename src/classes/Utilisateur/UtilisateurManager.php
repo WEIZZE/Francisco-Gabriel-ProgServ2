@@ -127,6 +127,7 @@ class UtilisateurManager {
             $ligne['email'],
             $ligne['mot_de_passe'],
             $ligne['photo_de_profil'],
+            $ligne['roles'],
             (int)$ligne['points'],
             (int)$ligne['id_rang'],
             $ligne['id_equipe'] !== null
@@ -156,6 +157,7 @@ class UtilisateurManager {
             $ligne['email'],
             $ligne['mot_de_passe'],
             $ligne['photo_de_profil'],
+            $ligne['roles'],
             (int)$ligne['points'],
             (int)$ligne['id_rang'],
             $ligne['id_equipe'] !== null
@@ -181,6 +183,7 @@ class UtilisateurManager {
                 $ligne['email'],
                 $ligne['mot_de_passe'],
                 $ligne['photo_de_profil'],
+                $ligne['roles'],
                 (int)$ligne['points'],
                 (int)$ligne['id_rang'],
                 $ligne['id_equipe'] !== null

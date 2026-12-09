@@ -1,0 +1,76 @@
+.hero {
+	text-align: center;
+	padding: 40px 20px;
+}
+
+.hero h1 {
+	font-size: 3rem;
+	margin-bottom: 10px;
+}
+
+.hero p {
+	color: #666;
+}
+
+.administration {
+	width: 90%;
+	max-width: 1200px;
+	margin: 0 auto 60px auto;
+}
+
+.actions {
+	margin-bottom: 25px;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.btn-ajouter {
+	background: #22c55e;
+	color: white;
+	text-decoration: none;
+	padding: 12px 18px;
+	border-radius: 8px;
+	font-weight: bold;
+}
+
+.table-admin {
+	width: 100%;
+	border-collapse: collapse;
+	background: white;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.table-admin th {
+	background: #111827;
+	color: white;
+	padding: 15px;
+	text-align: left;
+}
+
+.table-admin td {
+	padding: 15px;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.btn-modifier {
+	background: #3b82f6;
+	color: white;
+	padding: 8px 12px;
+	border-radius: 6px;
+	text-decoration: none;
+}
+
+.btn-supprimer {
+	background: #ef4444;
+	color: white;
+	border: none;
+	padding: 8px 12px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.inline-form {
+	display: inline;
+	margin-left: 10px;
+}

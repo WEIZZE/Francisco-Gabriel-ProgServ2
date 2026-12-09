@@ -1,4 +1,4 @@
--- Active: 1791960355698@@127.0.0.1@3306@my_database
+-- Active: 1791960355698@@127.0.0.1@3306
 -------------- TABLES DE REFERENCE --------------
 USE my_database;
 
@@ -70,7 +70,8 @@ CREATE TABLE utilisateur (
     mot_de_passe VARCHAR(255) NOT NULL,
     email VARCHAR(80) NOT NULL UNIQUE,
     photo_de_profil VARCHAR(255),
-    points INT NOT NULL DEFAULT 0,
+    points INT NOT NULL DEFAULT 0, 
+    roles VARCHAR(20) NOT NULL DEFAULT 'user',
     id_rang INT NOT NULL DEFAULT 1,
     id_equipe INT,
     CONSTRAINT fk_utilisateur_rang FOREIGN KEY (id_rang) REFERENCES rang(id),

@@ -54,6 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $_SESSION['user_id'] = $utilisateur->getId();
         $_SESSION['username'] = $utilisateur->getPseudo();
+        $_SESSION['role'] = $utilisateur->getRoles();
+
 
         header('Location: index.php');
         exit();
