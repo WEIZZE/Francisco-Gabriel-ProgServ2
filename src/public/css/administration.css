@@ -1,0 +1,131 @@
+/* Contenu principal */
+
+.administration-contenu {
+	padding: 100px 5%;
+	color: #426741;
+}
+
+/* Message de succès */
+
+.message-succes {
+	padding: 15px 20px;
+	margin-bottom: 30px;
+
+	background: #d9fc9b;
+	color: #426741;
+
+	border-radius: 3px;
+	font-weight: bold;
+}
+
+/* Actions */
+
+.administration-actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 40px;
+}
+
+.btn-ajouter {
+	display: inline-block;
+
+	padding: 14px 25px;
+
+	border-radius: 3px;
+
+	background: #426741;
+	color: white;
+}
+
+/* Tableau */
+
+.administration-tableau {
+	width: 100%;
+
+	border-collapse: collapse;
+
+	background: white;
+}
+
+.administration-tableau th,
+.administration-tableau td {
+	padding: 20px 30px;
+	text-align: left;
+}
+
+.administration-tableau th {
+	font-weight: 400;
+}
+
+.administration-tableau thead tr,
+.administration-tableau tbody tr:not(:last-child) {
+	border-bottom: 1px solid #aaa;
+}
+
+.administration-tableau th:nth-child(1),
+.administration-tableau th:nth-child(5),
+.administration-tableau th:nth-child(6),
+.administration-tableau td:nth-child(1),
+.administration-tableau td:nth-child(5),
+.administration-tableau td:nth-child(6) {
+	text-align: center;
+}
+
+/* Profil */
+
+.administration-profil {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.profil-avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 40px;
+	height: 40px;
+
+	border-radius: 50%;
+
+	background: #426741;
+	color: white;
+
+	flex-shrink: 0;
+}
+
+/* Bouton supprimer */
+
+.btn-supprimer {
+	padding: 10px 18px;
+
+	border: 0;
+	border-radius: 3px;
+
+	background: #fc9b9b;
+	color: #426741;
+
+	cursor: pointer;
+
+	font: inherit;
+	font-weight: bold;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+	.administration-contenu {
+		padding: 60px 4%;
+		overflow-x: auto;
+	}
+
+	.administration-tableau th,
+	.administration-tableau td {
+		padding: 15px 10px;
+	}
+
+	.administration-profil {
+		gap: 10px;
+	}
+}

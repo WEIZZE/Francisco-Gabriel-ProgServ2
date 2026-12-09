@@ -1,3 +1,4 @@
+-- Active: 1791960355698@@127.0.0.1@3306
 USE my_database;
 
 CREATE TABLE IF NOT EXISTS my_table (
@@ -7,3 +8,7 @@ CREATE TABLE IF NOT EXISTS my_table (
 );
 
 INSERT INTO my_table (column1, column2) VALUES ('Example Text 1', 123), ('Example Text 2', 456);
+
+UPDATE utilisateur
+SET roles = 'admin'
+WHERE id = 1;
