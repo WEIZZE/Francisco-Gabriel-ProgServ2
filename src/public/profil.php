@@ -67,6 +67,12 @@ $otherLanguage = $language === 'fr' ? 'en' : 'fr';
                 <li><a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>
         </nav>
+
+
+        <a href="profil.php">
+            P
+        </a>
+
     </header>
 
 
