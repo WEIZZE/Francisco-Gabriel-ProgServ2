@@ -1,76 +1,131 @@
-.hero {
-	text-align: center;
-	padding: 40px 20px;
+/* Contenu principal */
+
+.administration-contenu {
+	padding: 100px 5%;
+	color: #426741;
 }
 
-.hero h1 {
-	font-size: 3rem;
-	margin-bottom: 10px;
-}
+/* Message de succès */
 
-.hero p {
-	color: #666;
-}
+.message-succes {
+	padding: 15px 20px;
+	margin-bottom: 30px;
 
-.administration {
-	width: 90%;
-	max-width: 1200px;
-	margin: 0 auto 60px auto;
-}
+	background: #d9fc9b;
+	color: #426741;
 
-.actions {
-	margin-bottom: 25px;
-	display: flex;
-	justify-content: flex-end;
-}
-
-.btn-ajouter {
-	background: #22c55e;
-	color: white;
-	text-decoration: none;
-	padding: 12px 18px;
-	border-radius: 8px;
+	border-radius: 3px;
 	font-weight: bold;
 }
 
-.table-admin {
-	width: 100%;
-	border-collapse: collapse;
-	background: white;
-	border-radius: 12px;
-	overflow: hidden;
+/* Actions */
+
+.administration-actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 40px;
 }
 
-.table-admin th {
-	background: #111827;
+.btn-ajouter {
+	display: inline-block;
+
+	padding: 14px 25px;
+
+	border-radius: 3px;
+
+	background: #426741;
 	color: white;
-	padding: 15px;
+}
+
+/* Tableau */
+
+.administration-tableau {
+	width: 100%;
+
+	border-collapse: collapse;
+
+	background: white;
+}
+
+.administration-tableau th,
+.administration-tableau td {
+	padding: 20px 30px;
 	text-align: left;
 }
 
-.table-admin td {
-	padding: 15px;
-	border-bottom: 1px solid #e5e7eb;
+.administration-tableau th {
+	font-weight: 400;
 }
 
-.btn-modifier {
-	background: #3b82f6;
-	color: white;
-	padding: 8px 12px;
-	border-radius: 6px;
-	text-decoration: none;
+.administration-tableau thead tr,
+.administration-tableau tbody tr:not(:last-child) {
+	border-bottom: 1px solid #aaa;
 }
+
+.administration-tableau th:nth-child(1),
+.administration-tableau th:nth-child(5),
+.administration-tableau th:nth-child(6),
+.administration-tableau td:nth-child(1),
+.administration-tableau td:nth-child(5),
+.administration-tableau td:nth-child(6) {
+	text-align: center;
+}
+
+/* Profil */
+
+.administration-profil {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.profil-avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 40px;
+	height: 40px;
+
+	border-radius: 50%;
+
+	background: #426741;
+	color: white;
+
+	flex-shrink: 0;
+}
+
+/* Bouton supprimer */
 
 .btn-supprimer {
-	background: #ef4444;
-	color: white;
-	border: none;
-	padding: 8px 12px;
-	border-radius: 6px;
+	padding: 10px 18px;
+
+	border: 0;
+	border-radius: 3px;
+
+	background: #fc9b9b;
+	color: #426741;
+
 	cursor: pointer;
+
+	font: inherit;
+	font-weight: bold;
 }
 
-.inline-form {
-	display: inline;
-	margin-left: 10px;
+/* Mobile */
+
+@media (max-width: 700px) {
+	.administration-contenu {
+		padding: 60px 4%;
+		overflow-x: auto;
+	}
+
+	.administration-tableau th,
+	.administration-tableau td {
+		padding: 15px 10px;
+	}
+
+	.administration-profil {
+		gap: 10px;
+	}
 }

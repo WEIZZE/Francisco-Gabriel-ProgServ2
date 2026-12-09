@@ -84,7 +84,7 @@ $otherLanguage = $language === 'fr' ? 'en' : 'fr';
                     <a href="./pronostics.php"><?= htmlspecialchars($traduction[$language]['nav_pronostics']) ?></a>
                 </li>
                 <li>
-                    <a href="./classements.php"><?= htmlspecialchars($traduction[$language]['nav_classement']) ?></a>
+                    <a href="./classement.php"><?= htmlspecialchars($traduction[$language]['nav_classement']) ?></a>
                 </li>
                 <li>
                     <a href="./reglement.php"><?= htmlspecialchars($traduction[$language]['nav_reglement']) ?></a>

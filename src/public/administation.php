@@ -6,7 +6,6 @@ if (
     !isset($_SESSION['user_id'])
     || $_SESSION['role'] !== 'admin'
 ) {
-
     header('Location: index.php');
     exit();
 }
@@ -20,6 +19,8 @@ use FootX\UtilisateurManager;
 
 $utilisateurManager = new UtilisateurManager();
 
+$messageSucces = '';
+
 if (
     $_SERVER['REQUEST_METHOD'] === 'POST'
     && isset($_POST['supprimer'])
@@ -29,8 +30,8 @@ if (
         (int)$_POST['id_utilisateur']
     );
 
-    header('Location: administration.php');
-    exit();
+    $messageSucces =
+        'Utilisateur supprimé avec succès.';
 }
 
 $utilisateurs =
@@ -42,56 +43,83 @@ $utilisateurs =
 <html lang="fr">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1">
+        content="width=device-width, initial-scale=1.0">
 
     <title>
         FOOTIX - Administration
     </title>
 
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/administration.css">
+    <link
+        rel="stylesheet"
+        href="./css/style.css">
+
+    <link
+        rel="stylesheet"
+        href="./css/administration.css">
 
 </head>
 
 <body>
 
     <header class="header">
-
-        <a href="index.php" class="logo">
+        <a class="logo" href="index.php">
             FOOTIX
         </a>
-
         <nav>
             <ul>
-                <li><a href="index.php">Accueil</a></li>
-                <li><a href="administration.php">Administration</a></li>
-                <li><a href="deconnexion.php">Déconnexion</a></li>
+                <li> <a href="index.php"> Accueil </a> </li>
+                <li> <a href="deconnexion.php"> Déconnexion </a> </li>
             </ul>
         </nav>
-
     </header>
 
     <main>
 
         <section class="hero">
 
-            <h1>
-                Administration
-            </h1>
+            <img
+                src="../images/Administration.jpeg"
+                alt=""
+                class="hero-image">
 
-            <p>
-                Gestion des utilisateurs FOOTIX
+            <p class="hero-slogan">
+                Gérer. Contrôler. Administrer.
             </p>
+
+            <div class="hero-contenu">
+
+                <h1>
+                    Administration
+                </h1>
+
+                <p>
+                    Gestion de tous les utilisateurs inscrits sur FOOTIX.
+                </p>
+
+            </div>
 
         </section>
 
-        <section class="administration">
+        <div class="administration-contenu">
 
-            <div class="actions">
+            <?php if (!empty($messageSucces)) : ?>
+
+                <div class="message-succes">
+
+                    <?= htmlspecialchars(
+                        $messageSucces
+                    ) ?>
+
+                </div>
+
+            <?php endif; ?>
+
+            <div class="administration-actions">
 
                 <a
                     class="btn-ajouter"
@@ -101,24 +129,26 @@ $utilisateurs =
 
             </div>
 
-            <table class="table-admin">
+            <table class="administration-tableau">
 
                 <thead>
 
                     <tr>
+
                         <th>ID</th>
-                        <th>Pseudo</th>
+                        <th>Utilisateur</th>
                         <th>Email</th>
                         <th>Rôle</th>
                         <th>Points</th>
-                        <th>Actions</th>
+                        <th>Action</th>
+
                     </tr>
 
                 </thead>
 
                 <tbody>
 
-                    <?php foreach ($utilisateurs as $utilisateur): ?>
+                    <?php foreach ($utilisateurs as $utilisateur) : ?>
 
                         <tr>
 
@@ -127,38 +157,62 @@ $utilisateurs =
                             </td>
 
                             <td>
-                                <?= htmlspecialchars(
-                                    $utilisateur->getPseudo()
-                                ) ?>
+
+                                <div class="administration-profil">
+
+                                    <span class="profil-avatar">
+
+                                        <?= strtoupper(
+                                            substr(
+                                                $utilisateur->getPseudo(),
+                                                0,
+                                                1
+                                            )
+                                        ) ?>
+
+                                    </span>
+
+                                    <span>
+
+                                        <?= htmlspecialchars(
+                                            $utilisateur->getPseudo()
+                                        ) ?>
+
+                                    </span>
+
+                                </div>
+
                             </td>
 
                             <td>
+
                                 <?= htmlspecialchars(
                                     $utilisateur->getEmail()
                                 ) ?>
+
                             </td>
 
                             <td>
+
                                 <?= htmlspecialchars(
                                     $utilisateur->getRoles()
                                 ) ?>
+
                             </td>
 
                             <td>
+
                                 <?= $utilisateur->getPoints() ?>
+
                             </td>
 
                             <td>
-
-                                <a
-                                    class="btn-modifier"
-                                    href="modifierUtilisateur.php?id=<?= $utilisateur->getId() ?>">
-                                    Modifier
-                                </a>
 
                                 <form
                                     method="POST"
-                                    class="inline-form">
+                                    onsubmit="return confirm(
+                                'Voulez-vous vraiment supprimer cet utilisateur ?'
+                            );">
 
                                     <input
                                         type="hidden"
@@ -184,10 +238,10 @@ $utilisateurs =
 
             </table>
 
-        </section>
+        </div>
 
     </main>
 
 </body>
 
-</html>
+</html
