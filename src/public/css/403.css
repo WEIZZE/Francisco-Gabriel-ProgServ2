@@ -1,0 +1,33 @@
+.hero {
+	min-height: 100vh;
+	padding-bottom: 0;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.hero-image {
+	opacity: 0.75;
+}
+
+.hero-contenu {
+	position: relative;
+	z-index: 2;
+	max-width: 800px;
+}
+
+.hero-contenu p {
+	margin-top: 20px;
+	margin-bottom: 30px;
+}
+
+.btn-retour {
+	display: inline-block;
+
+	padding: 14px 28px;
+
+	border-radius: 3px;
+
+	background: #426741;
+	color: white;
+}

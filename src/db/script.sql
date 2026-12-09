@@ -11,4 +11,5 @@ INSERT INTO my_table (column1, column2) VALUES ('Example Text 1', 123), ('Exampl
 
 UPDATE utilisateur
 SET roles = 'admin'
-WHERE id = 1;
+WHERE id = 6;
+
