@@ -4,6 +4,8 @@ volumes:
 services:
   apache:
     container_name: apache
+    environment:
+      APP_ENV: local
     build:
       context: .
       dockerfile_inline: |
