@@ -58,20 +58,21 @@ $otherLanguage = $language === 'fr' ? 'en' : 'fr';
 
         <nav>
             <ul>
-                <li>
-                    <a href="./pronostics.php"><?= htmlspecialchars($traduction[$language]['nav_pronostics']) ?></a>
-                </li>
-                <li>
-                    <a href="./classement.php"><?= htmlspecialchars($traduction[$language]['nav_classement']) ?></a>
-                </li>
-                <li>
-                    <a href="./reglement.php"><?= htmlspecialchars($traduction[$language]['nav_reglement']) ?></a>
-                </li>
-                <li>
-                    <a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a>
-                </li>
+                <li><a href="./index.php"><?= $traduction[$language]['nav_accueil'] ?></a></li>
+                <li><a href="./pronostics.php"><?= $traduction[$language]['nav_pronostics'] ?></a></li>
+                <li><a href="./classement.php"><?= $traduction[$language]['nav_classement'] ?></a></li>
+                <li><a href="./reglement.php"><?= $traduction[$language]['nav_reglement'] ?></a></li>
+                <li><a href="./equipe.php"><?= $traduction[$language]['nav_equipe'] ?></a></li>
+                <li><a href="./progression.php"><?= $traduction[$language]['nav_progression'] ?></a></li>
+                <li><a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>
         </nav>
+
+
+        <a href="profil.php">
+            P
+        </a>
+
     </header>
 
 
@@ -80,7 +81,7 @@ $otherLanguage = $language === 'fr' ? 'en' : 'fr';
 
         <!-- Titre et rang -->
         <section class="profil-entete">
-            <h1 id="titre-profil"><?= htmlspecialchars(sprintf($traduction[$language]['profil_titre'], 'ProProno_77')) ?></h1>
+            <h1 id="titre-profil"><?= htmlspecialchars(sprintf($traduction[$language]['profil_titre'], $_SESSION['username'])) ?></h1>
 
 
             <!-- Badge du rang -->
