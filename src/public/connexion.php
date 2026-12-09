@@ -87,21 +87,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <nav>
             <ul>
-                <li>
-                    <a href="./index.php"><?= htmlspecialchars($traduction[$language]['nav_accueil']) ?></a>
-                </li>
-                <li>
-                    <a href="./pronostics.php"><?= htmlspecialchars($traduction[$language]['nav_pronostics']) ?></a>
-                </li>
-                <li>
-                    <a href="./classement.php"><?= htmlspecialchars($traduction[$language]['nav_classement']) ?></a>
-                </li>
-                <li>
-                    <a href="./reglement.php"><?= htmlspecialchars($traduction[$language]['nav_reglement']) ?></a>
-                </li>
-                <li>
-                    <a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a>
-                </li>
+                <li><a href="./index.php"><?= $traduction[$language]['nav_accueil'] ?></a></li>
+                <li><a href="./pronostics.php"><?= $traduction[$language]['nav_pronostics'] ?></a></li>
+                <li><a href="./classement.php"><?= $traduction[$language]['nav_classement'] ?></a></li>
+                <li><a href="./reglement.php"><?= $traduction[$language]['nav_reglement'] ?></a></li>
+                <li><a href="./equipe.php"><?= $traduction[$language]['nav_equipe'] ?></a></li>
+                <li><a href="./progression.php"><?= $traduction[$language]['nav_progression'] ?></a></li>
+                <li><a href="?language=<?= $otherLanguage ?>" lang="<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>
         </nav>
 

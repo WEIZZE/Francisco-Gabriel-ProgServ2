@@ -48,6 +48,7 @@ $otherLanguage = $language === 'fr' ? 'en' : 'fr';
                 <li><a href="./classement.php"><?= $traduction[$language]['nav_classement'] ?></a></li>
                 <li><a href="./reglement.php"><?= $traduction[$language]['nav_reglement'] ?></a></li>
                 <li><a href="./equipe.php"><?= $traduction[$language]['nav_equipe'] ?></a></li>
+                <li><a href="./progression.php"><?= $traduction[$language]['nav_progression'] ?></a></li>
                 <li><a href="./administation.php">Admin</a></li>
                 <li><a href="?language=<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>

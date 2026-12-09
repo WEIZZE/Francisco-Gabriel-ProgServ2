@@ -13,11 +13,16 @@ const DEFAULT_LANGUAGE = 'fr';
 
 $language = DEFAULT_LANGUAGE;
 
-if (isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)
-) {$language = $_COOKIE['language'];}
+if (
+    isset($_COOKIE['language']) && array_key_exists($_COOKIE['language'], $traduction)
+) {
+    $language = $_COOKIE['language'];
+}
 
-if (isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)
-) {setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365,'/');
+if (
+    isset($_GET['language']) && array_key_exists($_GET['language'], $traduction)
+) {
+    setcookie('language', $_GET['language'], time() + 60 * 60 * 24 * 365, '/');
     $language = $_GET['language'];
 }
 
@@ -183,35 +188,12 @@ if ($language === 'fr') {
 
         <nav>
             <ul>
-                <li>
-                    <a href="index.php">
-                        <?= $traduction[$language]['nav_accueil'] ?>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="pronostics.php">
-                        <?= $traduction[$language]['nav_pronostics'] ?>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="classement.php">
-                        <?= $traduction[$language]['nav_classement'] ?>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="reglement.php">
-                        <?= $traduction[$language]['nav_reglement'] ?>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="?language=<?= $otherLanguage ?>">
-                        <?= strtoupper($otherLanguage) ?>
-                    </a>
-                </li>
+                <li><a href="./index.php"><?= $traduction[$language]['nav_accueil'] ?></a></li>
+                <li><a href="./classement.php"><?= $traduction[$language]['nav_classement'] ?></a></li>
+                <li><a href="./reglement.php"><?= $traduction[$language]['nav_reglement'] ?></a></li>
+                <li><a href="./equipe.php"><?= $traduction[$language]['nav_equipe'] ?></a></li>
+                <li><a href="./progression.php"><?= $traduction[$language]['nav_progression'] ?></a></li>
+                <li><a href="?language=<?= $otherLanguage ?>"><?= strtoupper($otherLanguage) ?></a></li>
             </ul>
         </nav>
 
