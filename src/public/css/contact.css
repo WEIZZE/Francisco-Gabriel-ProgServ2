@@ -1,0 +1,138 @@
+/* Page Contact */
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #426741;
+    color: white;
+}
+
+.contact main {
+    flex: 1;
+}
+
+/* En-tête sur fond vert : le bouton passe en vert clair */
+
+.contact .header > a:last-child {
+    background: #d9fc9b;
+    color: #426741;
+}
+
+/* Contenu central */
+
+.contact-contenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 180px 5% 140px;
+}
+
+.contact-contenu h1 {
+    margin-bottom: 40px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Formulaire */
+
+.contact-contenu form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+}
+
+.contact-contenu label {
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.contact-contenu input,
+.contact-contenu textarea {
+    width: 100%;
+    margin-bottom: 28px;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.contact-contenu textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.contact-contenu input:focus,
+.contact-contenu textarea:focus {
+    border-color: #d9fc9b;
+    outline: none;
+}
+
+/* Bouton */
+
+.contact-contenu button {
+    height: 46px;
+    margin-top: 7px;
+    padding: 0 40px;
+    border: none;
+    border-radius: 3px;
+    background: #d9fc9b;
+    color: #426741;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-contenu button:hover,
+.contact-contenu button:focus-visible {
+    background: white;
+}
+
+/* Messages de retour */
+
+.message {
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 32px;
+    padding: 14px 16px;
+    border-radius: 3px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.message-succes {
+    background: #d9fc9b;
+    color: #426741;
+}
+
+.message-erreur {
+    background: #fc9b9b;
+    color: #426741;
+}
+
+/* Petits écrans */
+
+@media (max-width: 700px) {
+
+    .contact-contenu {
+        padding: 220px 7% 80px;
+    }
+
+    .contact-contenu h1 {
+        margin-bottom: 30px;
+    }
+
+    .contact-contenu input,
+    .contact-contenu textarea {
+        margin-bottom: 36px;
+    }
+
+    .contact-contenu textarea {
+        min-height: 120px;
+    }
+}

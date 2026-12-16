@@ -217,7 +217,7 @@ $otherLanguage = $language === 'fr' ? 'en' : 'fr';
         <nav>
             <ul>
                 <li><a href="./reglement.php"><?= $traduction[$language]['footer_reglement'] ?></a></li>
-                <li><a href="./contact.php"><?= $traduction[$language]['footer_contact'] ?></a></li>
+                <li><a href="./mailtest.php"><?= $traduction[$language]['footer_contact'] ?></a></li>
                 <li><a href="./connexion.php"><?= $traduction[$language]['footer_deconnexion'] ?></a></li>
                 <li><a href="./deconnexion.php">Deconnexion</a></li>
             </ul>
