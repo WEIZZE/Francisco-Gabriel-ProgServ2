@@ -14,4 +14,6 @@ Thumbs.db
 [Dd]esktop.ini
 
 #Dossier config
-config
+database.ini
+
+mail.ini
